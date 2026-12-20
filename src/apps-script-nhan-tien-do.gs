@@ -1,8 +1,9 @@
 // Học tiếng Anh 30 phút · Nhận tên và tiến độ người học
-// Lần đầu: dán toàn bộ, bấm Lưu, chọn hàm "caiDat" ở thanh trên rồi bấm Chạy.
+// Bản 3: chặn trùng tên. Mỗi máy có một mã riêng (cột Mã máy); tên đã có người dùng thì người đến sau không đặt được.
+// Cập nhật: dán toàn bộ, bấm Lưu, chạy hàm "caiDat" một lần, rồi Triển khai > Quản lý triển khai > sửa (bút chì) > Phiên bản: Phiên bản mới > Triển khai.
 
 var TAB = 'Người học';
-var HEAD = ['Tên người học', 'Ngày bắt đầu', 'Buổi đã học', 'Hoàn thành lộ trình', 'Chuỗi ngày học', 'Kỷ lục chuỗi', 'Đang chậm (buổi)', 'Tuần hiện tại', 'Cập nhật lần cuối'];
+var HEAD = ['Tên người học', 'Ngày bắt đầu', 'Buổi đã học', 'Hoàn thành lộ trình', 'Chuỗi ngày học', 'Kỷ lục chuỗi', 'Đang chậm (buổi)', 'Tuần hiện tại', 'Cập nhật lần cuối', 'Mã máy'];
 
 function caiDat() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
@@ -37,8 +38,9 @@ function dinhDang_(sh) {
   sh.getRange(2, 3, rows - 1, 6).setHorizontalAlignment('center');
   sh.getRange(2, 4, rows - 1, 1).setNumberFormat('0%');
   sh.getRange(2, 9, rows - 1, 1).setNumberFormat('dd/mm/yyyy hh:mm');
-  var widths = [200, 120, 110, 140, 120, 110, 130, 110, 160];
+  var widths = [200, 120, 110, 140, 120, 110, 130, 110, 160, 130];
   widths.forEach(function (w, i) { sh.setColumnWidth(i + 1, w); });
+  sh.getRange(2, 10, rows - 1, 1).setFontColor('#9aa0c0').setFontSize(9);
   sh.clearConditionalFormatRules();
   var r4 = sh.getRange(2, 4, rows - 1, 1), r7 = sh.getRange(2, 7, rows - 1, 1), r5 = sh.getRange(2, 5, rows - 1, 1);
   sh.setConditionalFormatRules([
@@ -49,22 +51,36 @@ function dinhDang_(sh) {
   ]);
 }
 
+function khoa_(n) { return String(n || '').normalize('NFC').trim().replace(/\s+/g, ' ').replace(/^'/, '').toLowerCase(); }
+
 function doGet(e) {
   var p = e.parameter || {};
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
-  var sh = ss.getSheetByName(TAB);
-  if (!sh) { sh = layTab_(ss); dinhDang_(sh); }
-  var name = String(p.name || '').trim().slice(0, 40);
-  if (!name) return out_('Thiếu tên người học.');
-  if (/^[=+\-@]/.test(name)) name = "'" + name;
-  var done = Number(p.done) || 0;
-  var row = [name, String(p.start || ''), done, done / 364, Number(p.streak) || 0, Number(p.best) || 0, Number(p.owed) || 0, Number(p.week) || 1, new Date()];
-  var last = sh.getLastRow();
-  var names = last > 1 ? sh.getRange(2, 1, last - 1, 1).getValues().map(function (r) { return String(r[0]); }) : [];
-  var i = names.indexOf(name);
-  if (i >= 0) sh.getRange(i + 2, 1, 1, row.length).setValues([row]); else sh.appendRow(row);
-  return out_('Đã lưu tiến độ của ' + name + '. Bạn có thể đóng tab này và quay lại học.');
+  var lock = LockService.getScriptLock(); lock.waitLock(10000);
+  try {
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var sh = ss.getSheetByName(TAB);
+    if (!sh) { sh = layTab_(ss); dinhDang_(sh); }
+    if (sh.getRange(1, 10).getValue() === '') sh.getRange(1, 10).setValue('Mã máy');
+    var name = String(p.name || '').normalize('NFC').trim().replace(/\s+/g, ' ').slice(0, 40);
+    var id = String(p.id || '').replace(/[^\w]/g, '').slice(0, 40);
+    if (!name) return p.action === 'check' ? json_({ taken: false }) : out_('Thiếu tên người học.');
+    var last = sh.getLastRow();
+    var data = last > 1 ? sh.getRange(2, 1, last - 1, 10).getValues() : [];
+    var k = khoa_(name), i = -1;
+    for (var r = 0; r < data.length; r++) if (khoa_(data[r][0]) === k) { i = r; break; }
+    var owner = i >= 0 ? String(data[i][9] || '') : '';
+    var taken = i >= 0 && (!id || (owner && owner !== id));
+    if (p.action === 'check') return json_({ taken: taken });
+    if (taken) return out_('Tên "' + name + '" đã có người dùng. Hãy quay lại trang, bấm Đổi người và nhập tên khác (thêm họ hoặc một con số).');
+    var safe = /^[=+\-@]/.test(name) ? "'" + name : name;
+    var done = Number(p.done) || 0;
+    var row = [safe, String(p.start || ''), done, done / 364, Number(p.streak) || 0, Number(p.best) || 0, Number(p.owed) || 0, Number(p.week) || 1, new Date(), id];
+    if (i >= 0) sh.getRange(i + 2, 1, 1, row.length).setValues([row]); else sh.appendRow(row);
+    return out_('Đã lưu tiến độ của ' + name + '. Bạn có thể đóng tab này và quay lại học.');
+  } finally { lock.releaseLock(); }
 }
+
+function json_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
 
 function out_(msg) {
   var safe = String(msg).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; });

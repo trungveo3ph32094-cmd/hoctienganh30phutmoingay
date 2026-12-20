@@ -199,6 +199,7 @@ nav .ni,nav .ls{display:none}
 .inapp b{font-size:16px}.inapp .ia-t{flex:1 1 260px}
 .inapp a,.inapp button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:12px;background:#14162b;color:#fff;font-weight:700;text-decoration:none;border:0;font-size:15px}
 .inapp button.ia-x{background:transparent;color:#14162b;text-decoration:underline;padding:0 8px}
+.nmerr{color:#c2410c;font-weight:600;font-size:15px;margin:6px 0 0;min-height:0}.nmerr:empty{display:none}
 .modal{position:fixed;inset:0;background:rgba(10,12,30,.55);display:grid;place-items:center;z-index:50;padding:16px}
 .mbox{background:var(--card);color:var(--ink);border-radius:22px;padding:24px;max-width:440px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.3)}
 .mbox h2{font-size:28px}.mbox input{width:100%;margin-top:6px;font-size:18px;min-height:52px}
@@ -460,11 +461,27 @@ function askName(){
   const ps = profiles();
   const m = document.createElement('div'); m.className = 'modal'; m.id = 'modal';
   m.innerHTML = `<form class="mbox" id="nameform"><h2>Chào bạn, bạn tên là gì?</h2><p>Nhập tên để trang lưu tiến độ học <b>riêng của bạn</b>. Mỗi người một tiến độ, không ai thấy của ai. Tiến độ lưu trên trình duyệt của máy này.</p>
-  <label for="nm">Tên của bạn</label><input id="nm" autocomplete="off" maxlength="40" placeholder="Ví dụ: Lan" required>
+  <label for="nm">Tên của bạn</label><input id="nm" autocomplete="off" maxlength="40" placeholder="Ví dụ: Lan" required><p id="nmerr" class="nmerr" role="alert"></p>
   ${SCRIPT_URL ? `<a id="startA" class="cta" style="--c:var(--main);margin-top:12px;width:100%;justify-content:center;font-size:18px" href="${esc(SCRIPT_URL)}" target="_blank" rel="noopener">Bắt đầu học</a><p class="note">${STANDALONE ? 'Tên và tiến độ của bạn sẽ tự ghi vào danh sách lớp.' : 'Tên của bạn sẽ được ghi vào danh sách lớp. Một tab nhỏ xác nhận sẽ mở ra, bạn đóng nó và quay lại học.'}</p>` : `<button class="cta" style="--c:var(--main);margin-top:12px;width:100%;justify-content:center" type="submit">Bắt đầu học</button>`}
   ${ps.length ? `<p class="note" style="margin-top:16px">Hoặc tiếp tục với người đã học trên máy này:</p><div class="row">${ps.map(n=>`<button type="button" class="chip" data-pick="${esc(n)}">${esc(n)}</button>`).join('')}</div>` : ''}</form>`;
   document.body.appendChild(m);
   setTimeout(() => { const i = $('nm'); if (i) i.focus(); }, 50);
+}
+const normName = n => String(n||'').normalize('NFC').trim().replace(/\s+/g,' ');
+function idOf(name){ let id = LS_.get('eng30-id:'+name); if (!id) { id = (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36)+Math.random().toString(36).slice(2)).replace(/-/g,'').slice(0,16); LS_.set('eng30-id:'+name, id); } return id; }
+async function tryStart(v){
+  const err = $('nmerr'), btn = $('startA');
+  if (profiles().includes(v)) { closeName(); useProfile(v); sendBg(reportURL(v)); return; }
+  if (err) err.textContent = ''; if (btn) { btn.textContent = 'Đang kiểm tra tên…'; btn.style.opacity = .7; }
+  let taken = false;
+  try {
+    const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 8000);
+    const r = await fetch(SCRIPT_URL + '?' + new URLSearchParams({ action: 'check', name: v, id: idOf(v) }), { signal: ctl.signal });
+    clearTimeout(tm); const j = await r.json(); taken = !!j.taken;
+  } catch(e){ /* mất mạng hoặc máy chủ chưa cập nhật: cho học tiếp */ }
+  if (btn) { btn.textContent = 'Bắt đầu học'; btn.style.opacity = ''; }
+  if (taken) { if (err) err.textContent = `Tên "${v}" đã có người dùng. Hãy thêm họ hoặc một con số, ví dụ: "${v} Nguyễn" hoặc "${v} 2".`; const i = $('nm'); if (i) { i.focus(); i.select(); } return; }
+  LS_.set('eng30-reg:'+v, 1); closeName(); useProfile(v); sendBg(reportURL(v));
 }
 function closeName(){ const m = $('modal'); if (m) m.remove(); }
 resetS();
@@ -587,7 +604,7 @@ function heat(){
 
 function reportURL(nameOverride){
   if (!SCRIPT_URL) return '';
-  const st = stats(), q = new URLSearchParams({ name: nameOverride || ME || 'Chủ trang', start: fmt(startD()), done: st.done, streak: st.streak, best: st.best, owed: st.owed, week: st.t>=0 ? Math.min(52, Math.floor(st.t/7)+1) : 1 });
+  const nm = nameOverride || ME || 'Chủ trang', st = stats(), q = new URLSearchParams({ id: idOf(nm), name: nm, start: fmt(startD()), done: st.done, streak: st.streak, best: st.best, owed: st.owed, week: st.t>=0 ? Math.min(52, Math.floor(st.t/7)+1) : 1 });
   return SCRIPT_URL + '?' + q.toString();
 }
 const reportBtn = (label) => SCRIPT_URL ? `<a class="cta" style="--c:var(--ok)" href="${esc(reportURL())}" target="_blank" rel="noopener">${esc(label)}</a>` : '';
@@ -809,7 +826,7 @@ document.addEventListener('click', async e => {
     if (view !== 'hom-nay') { location.hash = 'hom-nay'; } else { render(); }
     window.scrollTo(0,0); return;
   }
-  if (b.id === 'startA') { const v = ($('nm').value||'').trim(); if (!v) { e.preventDefault(); $('nm').focus(); return; } b.href = reportURL(v); LS_.set('eng30-reg:'+v, 1); setTimeout(() => { closeName(); useProfile(v); }, 0); return; }
+  if (b.id === 'startA') { const v = normName($('nm').value); if (!v) { e.preventDefault(); $('nm').focus(); return; } if (STANDALONE) { e.preventDefault(); tryStart(v); return; } b.href = reportURL(v); LS_.set('eng30-reg:'+v, 1); setTimeout(() => { closeName(); useProfile(v); }, 0); return; }
   if (b.dataset.done !== undefined) { const i = +b.dataset.done, r = dayRec(i), n = PLAN(i%7).length; const done = !r.done; const rec = { done, steps: done ? Array(n).fill(true) : Array(n).fill(false), at: done ? new Date().toISOString() : null };
     if (b.tagName === 'A') { S.days['d'+i] = rec; b.href = reportURL(); }
     await writeDay(i, rec); return; }
@@ -902,7 +919,7 @@ function becomeGuest(){
   const me = LS_.get('eng30-me');
   if (me) useProfile(me); else { render(); askName(); }
 }
-document.addEventListener('submit', e => { if (e.target.id === 'nameform') { e.preventDefault(); const v = $('nm').value.trim(); if (v) { closeName(); useProfile(v); if (STANDALONE) { sendBg(reportURL(v)); LS_.set('eng30-reg:'+v, 1); } } } });
+document.addEventListener('submit', e => { if (e.target.id === 'nameform') { e.preventDefault(); const v = normName($('nm').value); if (v) { if (STANDALONE && SCRIPT_URL) { tryStart(v); return; } closeName(); useProfile(v); } } });
 (async () => {
   if (!window.claude?.use) { becomeGuest(); return; }
   claude.use('tts').then(t => { tts = t; }).catch(()=>{});
