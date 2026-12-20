@@ -210,6 +210,7 @@ nav .ni,nav .ls{display:none}
 .abtn:disabled{opacity:.6}
 .linkb{background:none;min-height:40px;color:var(--main);text-decoration:underline;font-weight:600}
 .aok{background:var(--okSoft);border-radius:12px;padding:12px;margin-top:10px}.pwshow{font-size:20px;letter-spacing:.5px}
+.about{background:var(--soft);border-radius:14px;padding:4px 14px;margin:0 0 14px;color:var(--ink)}.about summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;color:var(--main)}.about p{margin:4px 0 10px;font-size:14px;line-height:1.55}
 .modal{position:fixed;inset:0;background:rgba(10,12,30,.55);display:grid;place-items:center;z-index:50;padding:16px}
 .mbox{background:var(--card);color:var(--ink);border-radius:22px;padding:24px;max-width:440px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.3)}
 .mbox h2{font-size:28px}.mbox input{width:100%;margin-top:6px;font-size:18px;min-height:52px}
@@ -352,7 +353,7 @@ const DONATE = `<section class="donate"><div class="wrap dgrid"><div>
 <p>Mọi khoản ủng hộ đều hoàn toàn tự nguyện, không phải tiền mua và không mở khóa thêm nội dung nào. Mỗi lời cảm ơn là động lực để tác giả tiếp tục soạn thêm bài học.</p>
 <p class="acct">VPBank · NGUYEN QUANG TRUNG · <b>0342371423</b> <button data-copytext="0342371423" class="chip">Sao chép số tài khoản</button></p>
 </div><img src="qr.png" alt="Mã QR chuyển khoản VPBank, NGUYEN QUANG TRUNG, 0342371423" width="280" height="313"></div></section>
-<footer class="foot"><div class="wrap">© 2026 Nguyễn Quang Trung (sinh ngày 04/11/2004). Tác giả thiết kế và biên soạn nội dung ứng dụng Học tiếng Anh 30 phút.<br><span class="note">Âm thanh ký hiệu IPA: bản ghi trên Wikimedia Commons, giấy phép tự do.</span></div></footer>`;
+<footer class="foot"><div class="wrap"><details class="about"><summary>Về nội dung bài học</summary><p>Ứng dụng là tài liệu tự học do tác giả biên soạn, dành cho người bắt đầu học tiếng Anh, mang tính tham khảo và đồng hành. Phiên âm dùng bảng ký hiệu IPA quốc tế, giống cách ghi trong các từ điển Anh phổ biến như Cambridge và Oxford. Khi muốn tìm hiểu sâu hơn một từ, bạn có thể tra thêm các từ điển này.</p><p>Nội dung được cập nhật thường xuyên. Nếu bạn có góp ý, hãy gửi cho tác giả để ứng dụng ngày càng hoàn thiện hơn.</p></details>© 2026 Nguyễn Quang Trung (sinh ngày 04/11/2004). Tác giả thiết kế và biên soạn nội dung ứng dụng Học tiếng Anh 30 phút.<br><span class="note">Âm thanh ký hiệu IPA: bản ghi trên Wikimedia Commons, giấy phép tự do.</span></div></footer>`;
 const HOW = [
  ["Học phát âm trước: bấm từng chữ, từng âm, nghe rồi nói theo thật to. Nói sai cũng không sao.","Học từ mới: bấm loa nghe mỗi từ 3 lần, nói theo, nhìn nghĩa tiếng Việt.","Làm 4 bước luyện câu bên dưới theo thứ tự. Bạn không cần tự nghĩ ra câu, chỉ cần làm theo mẫu."],
  ["Đọc phần giải thích tiếng Việt, chỉ cần hiểu ý chính.","Nghe từng câu ví dụ, nói theo 3 lần cho đến khi trơn miệng.","Làm 4 bước luyện câu: mọi câu đều có mẫu và nghĩa tiếng Việt."],
