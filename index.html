@@ -1098,7 +1098,6 @@ function askAccount(tab){
     <label for="auser">Tên đăng nhập</label><input id="auser" autocomplete="username" maxlength="40" placeholder="Ví dụ: Lan Nguyễn">
     <p class="fhint">Tên này hiện trên trang và trong danh sách lớp. Không trùng với người khác.</p>
     <label for="apass">Mật khẩu</label>${pw('apass','Ít nhất 4 ký tự')}
-    <p class="fhint warnh">Đừng dùng mật khẩu Facebook, Zalo hay ngân hàng.</p>
     <p id="aerr" class="nmerr" role="alert"></p>
     <button type="submit" class="cta abtn" style="--c:var(--main)">Đăng ký và vào học</button>`;
   else if (acctTab === 'login') body = `<h2>Đăng nhập</h2>
