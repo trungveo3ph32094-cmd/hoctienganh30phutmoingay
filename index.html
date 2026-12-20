@@ -256,6 +256,16 @@ mark.gk{background:#ffe08a;color:#7a2e00;border-radius:6px;padding:0 4px;font-we
   .on-netlify .sndhint{bottom:calc(150px + env(safe-area-inset-bottom))}
 }
 @media(min-width:601px){.on-netlify .foot{padding-bottom:90px}.on-netlify .dpop{bottom:80px}}
+.lvl{display:inline-block;vertical-align:middle;font-size:14px;font-weight:800;color:#fff;border-radius:999px;padding:3px 10px;margin-left:6px;background:#16a34a}
+.lvl-A1p{background:#0d9488}.lvl-A2{background:#2563eb}.lvl-A2p{background:#4f46e5}.lvl-B1{background:#7c3aed}.lvl-B2{background:#db2777}
+.soon{display:inline-block;vertical-align:middle;font-size:12px;font-weight:700;color:var(--mute);border:1px dashed var(--line);border-radius:999px;padding:2px 10px;margin-left:4px}
+.cefr{margin-bottom:24px}.ladder{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;align-items:end;margin-top:10px}
+.rung{border-radius:12px;color:#fff;text-align:center;padding:8px 2px;display:flex;flex-direction:column;justify-content:flex-end}.rung b{font-size:20px}.rung span{font-size:11px;opacity:.9}
+.r0{background:#16a34a;height:56px}.r1{background:#2563eb;height:72px}.r2{background:#7c3aed;height:88px}.r3{background:#db2777;height:104px}.r4{background:#94a3b8;height:120px}.r5{background:#64748b;height:136px}
+.future{opacity:.96}.fmonths{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px}
+.fm{border:1px dashed var(--line);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}.fmo{font-size:12px;font-weight:800;color:var(--main);text-transform:uppercase}.fm .g{font-size:14px;color:var(--mute)}
+.refs ul{margin:8px 0 0;padding-left:18px}.refs li{margin:6px 0}.refs a{font-weight:700}
+@media(max-width:600px){.fmonths{grid-template-columns:minmax(0,1fr)}.rung b{font-size:17px}}
 .modal{position:fixed;inset:0;background:rgba(10,12,30,.55);display:grid;place-items:center;z-index:50;padding:16px}
 .mbox{background:var(--card);color:var(--ink);border-radius:22px;padding:24px;max-width:440px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.3)}
 .mbox h2{font-size:28px}.mbox input{width:100%;margin-top:6px;font-size:18px;min-height:52px}
@@ -874,11 +884,59 @@ function viewToday(){
     <h3>Quy tắc</h3><p>Học đúng ${esc(S.settings.time)} mỗi ngày. Không bỏ 2 ngày liền. Nợ buổi thì học bù vào Chủ nhật.</p></div></aside></div></main>`;
 }
 
+// ===== Khung CEFR + lộ trình dài hạn =====
+const CEFR = { 1: ['A1', 'Mới bắt đầu'], 2: ['A1+', 'Sơ cấp'], 3: ['A2', 'Sơ cấp vững'], 4: ['A2+', 'Chuẩn bị lên B1'] };
+const FUTURE = [
+  { y: 'Năm 2', lv: 'B1', name: 'Giao tiếp tự tin', goal: 'Tự nói về kinh nghiệm, kế hoạch, ý kiến; đọc hiểu bài báo ngắn; viết email công việc.', m: [
+    ['Tháng 1', 'Ôn tổng hợp A2, kể chuyện quá khứ', 'Quá khứ đơn và quá khứ tiếp diễn'],
+    ['Tháng 2', 'Kinh nghiệm và thành tựu', 'Hiện tại hoàn thành và hiện tại hoàn thành tiếp diễn'],
+    ['Tháng 3', 'Kế hoạch và dự đoán', 'will, be going to, hiện tại tiếp diễn chỉ tương lai'],
+    ['Tháng 4', 'Lời khuyên và quy định', 'should, must, have to, be allowed to'],
+    ['Tháng 5', 'Giả định và điều kiện', 'Câu điều kiện loại 1 và 2'],
+    ['Tháng 6', 'Mô tả quy trình, sản phẩm', 'Câu bị động (hiện tại, quá khứ)'],
+    ['Tháng 7', 'Kể lại lời người khác', 'Câu tường thuật cơ bản'],
+    ['Tháng 8', 'Mô tả người, nơi chốn chi tiết', 'Mệnh đề quan hệ who / which / that / where'],
+    ['Tháng 9', 'Thói quen trong quá khứ', 'used to, would'],
+    ['Tháng 10', 'Bày tỏ ý kiến, đồng ý, phản đối', 'Từ nối: however, although, because of'],
+    ['Tháng 11', 'Email và thuyết trình công việc', 'Cấu trúc V-ing và to V'],
+    ['Tháng 12', 'Ôn tập và tự kiểm tra B1', 'Tổng hợp'] ] },
+  { y: 'Năm 3', lv: 'B2', name: 'Làm việc bằng tiếng Anh', goal: 'Họp, thuyết trình, thương lượng; đọc tài liệu chuyên ngành; viết báo cáo, đề xuất.', m: [
+    ['Tháng 1', 'Kể chuyện có chiều sâu', 'Quá khứ hoàn thành và quá khứ hoàn thành tiếp diễn'],
+    ['Tháng 2', 'Dự đoán xu hướng', 'Tương lai tiếp diễn, tương lai hoàn thành'],
+    ['Tháng 3', 'Tiếc nuối và giả định', 'Câu điều kiện loại 3 và hỗn hợp, I wish'],
+    ['Tháng 4', 'Suy luận', 'must have, might have, can\'t have'],
+    ['Tháng 5', 'Văn phong trang trọng', 'Bị động nâng cao, It is said that…'],
+    ['Tháng 6', 'Tường thuật chuyên nghiệp', 'Câu tường thuật nâng cao, động từ tường thuật'],
+    ['Tháng 7', 'Nhấn mạnh ý', 'Câu chẻ (It is… that…), đảo ngữ cơ bản'],
+    ['Tháng 8', 'Nói tự nhiên như người bản xứ', 'Cụm động từ (phrasal verbs) và collocation'],
+    ['Tháng 9', 'Họp và thương lượng', 'Ngôn ngữ lịch sự, rào đón (hedging)'],
+    ['Tháng 10', 'Thuyết trình và trình bày dữ liệu', 'Từ nối nâng cao, mô tả biểu đồ'],
+    ['Tháng 11', 'Viết báo cáo và đề xuất', 'Cấu trúc đoạn văn, danh từ hóa'],
+    ['Tháng 12', 'Ôn tập và tự kiểm tra B2', 'Tổng hợp'] ] }
+];
+const REFS = [
+  ['Cambridge Dictionary', 'https://dictionary.cambridge.org/vi/', 'Tra nghĩa Anh – Việt, nghe phát âm Anh và Mỹ'],
+  ['Oxford Learner\'s Dictionaries', 'https://www.oxfordlearnersdictionaries.com/', 'Từ điển cho người học, có trình độ CEFR của từ'],
+  ['British Council – LearnEnglish', 'https://learnenglish.britishcouncil.org/', 'Bài học theo trình độ A1 đến C1'],
+  ['BBC Learning English', 'https://www.bbc.co.uk/learningenglish/', 'Bài nghe, video, ngữ pháp ngắn mỗi ngày'],
+  ['Cambridge English', 'https://www.cambridgeenglish.org/', 'Bài kiểm tra trình độ miễn phí'],
+];
+function cefrIntro(){
+  return `<div class="cefr card"><h2>Trình độ theo khung CEFR</h2><p class="note">CEFR là khung trình độ ngoại ngữ quốc tế: A1 → A2 → B1 → B2 → C1 → C2. Năm 1 đưa bạn từ con số 0 lên khoảng A2.</p>
+  <div class="ladder">${[['A1','Năm 1'],['A2','Năm 1'],['B1','Năm 2'],['B2','Năm 3'],['C1',''],['C2','']].map(([l,y],i)=>`<div class="rung r${i}"><b>${l}</b><span>${y||'&nbsp;'}</span></div>`).join('')}</div></div>`;
+}
+function futureHTML(){
+  return FUTURE.map(f => `<div class="phase future"><h2>${esc(f.y)} · ${esc(f.name)} <span class="lvl lvl-${f.lv}">${f.lv}</span> <span class="soon">Sắp ra mắt</span></h2><p class="note">${esc(f.goal)}</p>
+  <div class="fmonths">${f.m.map(([mo,t,g]) => `<div class="fm"><span class="fmo">${esc(mo)}</span><b>${esc(t)}</b><span class="g">${esc(g)}</span></div>`).join('')}</div></div>`).join('')
+  + `<div class="card refs"><h2>Nguồn tham khảo uy tín</h2><p class="note">Dùng để tra thêm và học mở rộng bên cạnh app.</p><ul>${REFS.map(([n,u,d]) => `<li><a href="${u}" target="_blank" rel="noopener">${esc(n)}</a><span class="note"> · ${esc(d)}</span></li>`).join('')}</ul></div>`;
+}
+
 function viewRoadmap(){
   const t = todayIdx(), cw = t>=0 ? Math.floor(t/7)+1 : 1;
-  let h = `<section class="hero"><div class="wrap"><div><h1>Lộ trình 52 tuần</h1><div class="sub">4 giai đoạn, 364 buổi, ${W.reduce((a,w)=>a+w.words.length,0)} từ vựng. Bấm vào một tuần để xem 7 buổi.</div></div><div class="stats">${[1,2,3,4].map(p=>{ const ws=W.filter(w=>w.ph===p); let d=0; ws.forEach(w=>{for(let k=0;k<7;k++) if(isDone((w.n-1)*7+k)) d++;}); return `<div class="stat"><b>${Math.round(d/(ws.length*7)*100)}%</b><span>GĐ ${p}</span></div>`; }).join('')}</div></div></section><main><div class="wrap">`;
+  let h = `<section class="hero"><div class="wrap"><div><h1>Lộ trình 52 tuần</h1><div class="sub">Năm 1: từ con số 0 lên trình độ A2 (khung CEFR). 4 giai đoạn, 364 buổi, ${W.reduce((a,w)=>a+w.words.length,0)} từ vựng. Bấm vào một tuần để xem 7 buổi.</div></div><div class="stats">${[1,2,3,4].map(p=>{ const ws=W.filter(w=>w.ph===p); let d=0; ws.forEach(w=>{for(let k=0;k<7;k++) if(isDone((w.n-1)*7+k)) d++;}); return `<div class="stat"><b>${Math.round(d/(ws.length*7)*100)}%</b><span>GĐ ${p} · ${CEFR[p][0]}</span></div>`; }).join('')}</div></div></section><main><div class="wrap">`;
   for (const p of [1,2,3,4]){
-    h += `<div class="phase"><h2>${esc(PH[p])}</h2>`;
+    if (p === 1) h += cefrIntro();
+    h += `<div class="phase"><h2>${esc(PH[p])} <span class="lvl lvl-${CEFR[p][0].replace('+','p')}">${CEFR[p][0]}</span></h2>`;
     for (const w of W.filter(w=>w.ph===p)){
       let d=0; for(let k=0;k<7;k++) if(isDone((w.n-1)*7+k)) d++;
       h += `<button class="wk ${w.n===cw?'cur':''}" data-week="${w.n}"><span class="n">${w.n}</span><span><span class="t">${esc(w.t)}</span><br><span class="g">${esc(w.g1.n)} · ${esc(w.g2.n)}</span></span><span class="p"><span class="note">${fmt(dateOf((w.n-1)*7))} · ${d}/7</span><span class="bar"><i style="width:${d/7*100}%"></i></span></span></button>`;
@@ -889,7 +947,7 @@ function viewRoadmap(){
     }
     h += `</div>`;
   }
-  return h + `</div></main>`;
+  return h + futureHTML() + `</div></main>`;
 }
 
 function viewWords(){
