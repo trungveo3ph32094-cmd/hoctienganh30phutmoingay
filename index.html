@@ -191,6 +191,9 @@ nav .ni,nav .ls{display:none}
   .dpop{left:12px;right:12px;width:auto;max-width:none;bottom:calc(80px + env(safe-area-inset-bottom))}
   .mbox{padding:20px}
 }
+.sndhint{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:45;max-width:520px;margin:0 auto;background:#14162b;color:#fff;border-radius:14px;padding:12px 44px 12px 14px;font-size:14px;line-height:1.45;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.sndhint button{position:absolute;top:6px;right:6px;width:36px;min-height:36px;padding:0;border-radius:50%;background:rgba(255,255,255,.15);color:#fff;font-size:18px}
+@media(min-width:601px){.sndhint{bottom:20px}}
 .modal{position:fixed;inset:0;background:rgba(10,12,30,.55);display:grid;place-items:center;z-index:50;padding:16px}
 .mbox{background:var(--card);color:var(--ink);border-radius:22px;padding:24px;max-width:440px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.3)}
 .mbox h2{font-size:28px}.mbox input{width:100%;margin-top:6px;font-size:18px;min-height:52px}
@@ -530,17 +533,43 @@ async function writeSettings(){
 function setSync(t){ const e=$('sync'); if(e) e.textContent=t; }
 
 // ---------- speech ----------
-let tts = null;
+let tts = null; const AUD = {};
+// ---- đọc tiếng Anh: chạy ổn trên iPhone và Android ----
+let VOICES = [], LAST_U = null, sndHintShown = false;
+function loadVoices(){ try { VOICES = speechSynthesis.getVoices() || []; } catch(e){} }
+if ('speechSynthesis' in window) { loadVoices(); try { speechSynthesis.addEventListener('voiceschanged', loadVoices); } catch(e){ speechSynthesis.onvoiceschanged = loadVoices; } }
+function pickVoice(){
+  if (!VOICES.length) loadVoices();
+  const en = VOICES.filter(v => /^en[-_]/i.test(v.lang) || /^en$/i.test(v.lang));
+  return en.find(v => /^en[-_]US/i.test(v.lang) && /google|samantha|siri|natural|enhanced|premium/i.test(v.name))
+      || en.find(v => /^en[-_]US/i.test(v.lang)) || en.find(v => /^en[-_]GB/i.test(v.lang)) || en[0] || null;
+}
+function sndHint(msg){
+  if (sndHintShown) return; sndHintShown = true;
+  const d = document.createElement('div'); d.className = 'sndhint'; d.setAttribute('role','status');
+  d.innerHTML = `<b>Không nghe thấy tiếng?</b> ${msg} <button data-sndx="1" aria-label="Đóng">×</button>`;
+  document.body.appendChild(d); setTimeout(() => d.remove(), 14000);
+}
+const IS_IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const HINT = IS_IOS ? 'Gạt nút bên hông iPhone để tắt chế độ im lặng, rồi tăng âm lượng.' : 'Tăng âm lượng điện thoại. Nếu vẫn im, vào Cài đặt > Ngôn ngữ > Chuyển văn bản thành giọng nói và cài giọng tiếng Anh (Google).';
 function speak(text, rate){
-  try {
-    if ('speechSynthesis' in window && speechSynthesis.getVoices) {
-      speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text); u.lang = 'en-US'; u.rate = rate || 0.85;
-      const v = speechSynthesis.getVoices().find(v => /^en[-_]US/i.test(v.lang)) || speechSynthesis.getVoices().find(v => /^en/i.test(v.lang));
-      if (v) { u.voice = v; speechSynthesis.speak(u); return; }
-    }
-  } catch(e){}
-  if (tts) tts.speak(text, { language:'en', rate: Math.max(0.7, rate || 0.85) }).catch(()=>{});
+  if (IS_IOS && !sndHintShown) setTimeout(() => sndHint('Trên iPhone, hãy gạt nút bên hông để tắt chế độ im lặng và tăng âm lượng.'), 1200);
+  if ('speechSynthesis' in window && window.SpeechSynthesisUtterance) {
+    try {
+      const u = new SpeechSynthesisUtterance(text); u.lang = 'en-US'; u.rate = rate || 0.85; u.volume = 1;
+      const v = pickVoice(); if (v) u.voice = v;     // không có giọng thì vẫn đọc, máy tự chọn theo en-US
+      let started = false; u.onstart = () => { started = true; };
+      u.onerror = (e) => { if (e.error !== 'interrupted' && e.error !== 'canceled') sndHint(HINT); };
+      LAST_U = u;                                    // giữ tham chiếu, tránh Chrome Android bỏ mất câu
+      if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel();
+      speechSynthesis.resume();
+      speechSynthesis.speak(u);
+      setTimeout(() => { if (!started && !speechSynthesis.speaking) { if (tts) tts.speak(text, { language:'en', rate: Math.max(0.7, rate || 0.85) }).catch(()=>{}); else sndHint(HINT); } }, 1800);
+      return;
+    } catch(e){}
+  }
+  if (tts) { tts.speak(text, { language:'en', rate: Math.max(0.7, rate || 0.85) }).catch(()=>sndHint(HINT)); return; }
+  sndHint('Trình duyệt này không hỗ trợ đọc. Hãy mở trang bằng Chrome hoặc Safari.');
 }
 const spk = t => `<button class="spk" data-say="${esc(t)}" aria-label="Nghe phát âm ${esc(t)}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>`;
 
@@ -767,7 +796,8 @@ document.addEventListener('click', async e => {
   if (b.dataset.pick) { closeName(); useProfile(b.dataset.pick); return; }
   if (drillClick(b)) { render(); return; }
   if (b.dataset.say) { speak(b.dataset.say, b.dataset.rate ? +b.dataset.rate : undefined); return; }
-  if (b.dataset.snd !== undefined) { const f = SND[b.dataset.snd]; if (f) { try { const a = new Audio('snd/'+f+'.mp3'); await a.play(); return; } catch(err){} } speak(b.dataset.fb); return; }
+  if (b.dataset.snd !== undefined) { const f = SND[b.dataset.snd]; if (f) { const a = AUD[f] || (AUD[f] = new Audio('snd/'+f+'.mp3')); try { a.currentTime = 0; } catch(err){} const pr = a.play(); if (pr && pr.catch) pr.catch(err => { if (err && err.name === 'NotAllowedError') sndHint(HINT); else speak(b.dataset.fb); }); return; } speak(b.dataset.fb); return; }
+  if (b.dataset.sndx) { b.parentElement.remove(); return; }
   if (b.dataset.ww) { wordWeek = +b.dataset.ww; flash = null; return; }
   if (b.dataset.go !== undefined) {
     dayView = b.dataset.go === 'today' ? null : +b.dataset.go; quiz = null;
