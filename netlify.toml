@@ -1,0 +1,9 @@
+# Trang tĩnh, không cần build: Netlify đăng thẳng thư mục gốc
+[build]
+  publish = "."
+  command = ""
+
+[[headers]]
+  for = "/snd/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
