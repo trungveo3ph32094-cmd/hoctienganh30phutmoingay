@@ -1,0 +1,836 @@
+#9
+The [weather] is nice today.|Hôm nay thời tiết đẹp.
+It is [sunny] today.|Hôm nay trời nắng.
+It is [cloudy] this morning.|Sáng nay trời nhiều mây.
+I [am] reading a book.|Tôi đang đọc sách.
+She is [working] now.|Bây giờ cô ấy đang làm việc.
+It is [raining] outside.|Bên ngoài trời đang mưa.
+It is very [windy] today.|Hôm nay trời rất nhiều gió.
+There is a big [storm].|Có một cơn bão lớn.
+I like [summer].|Tôi thích mùa hè.
+I am [not] working now.|Bây giờ tôi không làm việc.
+[Is] it raining?|Trời có đang mưa không?
+What are you [doing]?|Bạn đang làm gì?
+Hanoi is beautiful in [autumn].|Hà Nội đẹp vào mùa thu.
+It is cold in [winter].|Mùa đông trời lạnh.
+It is [warm] today.|Hôm nay trời ấm.
+F: It is ___ today.|Hôm nay trời ___.|sunny,rainy,cloudy
+F: I am ___ now.|Bây giờ tôi đang ___.|reading,working,cooking
+F: I like ___.|Tôi thích ___.|spring,summer,winter
+#10
+I need a new [shirt].|Tôi cần một cái áo sơ mi mới.
+He is wearing a white [T-shirt].|Anh ấy đang mặc áo phông trắng.
+I usually wear [jeans].|Tôi thường mặc quần bò.
+I usually [wear] a shirt to work.|Tôi thường mặc áo sơ mi đi làm.
+Today I am [wearing] a T-shirt.|Hôm nay tôi đang mặc áo phông.
+Look! He [is] running.|Nhìn kìa! Anh ấy đang chạy.
+These [shoes] are new.|Đôi giày này mới.
+I need a warm [jacket].|Tôi cần một cái áo khoác ấm.
+What [size] are you?|Bạn mặc cỡ nào?
+[Can] I try it on?|Tôi mặc thử được không?
+[Could] I pay by card?|Tôi trả bằng thẻ được không?
+Can I [try] on this dress?|Tôi mặc thử cái váy này được không?
+These jeans [fit] me.|Cái quần bò này vừa với tôi.
+Is there a [discount]?|Có giảm giá không?
+Can I have the [receipt], please?|Cho tôi xin hóa đơn nhé.
+F: I am wearing a ___.|Tôi đang mặc ___.|shirt,T-shirt,jacket
+F: Can I try on the ___?|Tôi mặc thử ___ được không?|dress,jacket,shoes
+F: I usually wear ___ to work.|Tôi thường mặc ___ đi làm.|jeans,a shirt,a dress
+#11
+I live on this [street].|Tôi sống ở con phố này.
+The bank is on the [corner].|Ngân hàng ở góc phố.
+[Turn left] here.|Rẽ trái ở đây.
+[Go] straight.|Đi thẳng.
+[Don't] park here.|Đừng đỗ xe ở đây.
+[Take] the bus.|Hãy đi xe buýt.
+[Turn right] at the corner.|Rẽ phải ở góc phố.
+[Go straight] for two minutes.|Đi thẳng khoảng hai phút.
+Where is the [bus stop]?|Bến xe buýt ở đâu?
+Walk [to] the station.|Đi bộ đến nhà ga.
+Go [across] the road.|Đi qua đường.
+Walk [along] this street.|Đi dọc theo con phố này.
+The [station] is near here.|Nhà ga ở gần đây.
+How do I get to the [airport]?|Tôi đến sân bay bằng cách nào?
+Is it [far]?|Có xa không?
+F: Where is the ___?|___ ở đâu?|station,bus stop,airport
+F: ___ at the corner.|___ ở góc phố.|Turn left,Turn right,Stop
+F: My house is ___ the station.|Nhà tôi ___ nhà ga.|near,far from,next to
+#12
+My [hobby] is reading.|Sở thích của tôi là đọc sách.
+What do you do in your [free time]?|Lúc rảnh bạn làm gì?
+My son can [draw] cats.|Con trai tôi biết vẽ mèo.
+I like [reading].|Tôi thích đọc sách.
+She [loves] cooking.|Cô ấy rất thích nấu ăn.
+I [hate] waiting.|Tôi ghét chờ đợi.
+I love [photography].|Tôi rất thích nhiếp ảnh.
+We [travel] every summer.|Mùa hè nào chúng tôi cũng đi du lịch.
+Let's watch a [movie].|Mình xem phim đi.
+I [usually] read at night.|Tôi thường đọc sách vào buổi tối.
+He [never] plays games.|Anh ấy không bao giờ chơi game.
+I [often] go swimming.|Tôi hay đi bơi.
+My favorite [sport] is football.|Môn thể thao tôi thích nhất là bóng đá.
+I can [swim].|Tôi biết bơi.
+I [enjoy] painting at the weekend.|Tôi thích vẽ tranh vào cuối tuần.
+F: I like ___.|Tôi thích ___.|reading,drawing,swimming
+F: I ___ watch movies.|Tôi ___ xem phim.|always,sometimes,never
+F: My hobby is ___.|Sở thích của tôi là ___.|photography,traveling,painting
+#13
+I was tired [last night].|Tối qua tôi mệt.
+I was in Da Nang [last week].|Tuần trước tôi ở Đà Nẵng.
+I was [born] in 1995.|Tôi sinh năm 1995.
+I [was] at home yesterday.|Hôm qua tôi ở nhà.
+They [were] at work.|Họ đã ở chỗ làm.
+It [wasn't] cold.|Trời không lạnh.
+My [childhood] was happy.|Tuổi thơ của tôi rất vui.
+He was my [classmate].|Anh ấy là bạn cùng lớp của tôi.
+My [hometown] is small.|Quê tôi nhỏ.
+[Were] you at home yesterday?|Hôm qua bạn có ở nhà không?
+[Was] it hot?|Trời có nóng không?
+Where [were] you last night?|Tối qua bạn ở đâu?
+I was very [tired].|Tôi đã rất mệt.
+The kids were [excited].|Bọn trẻ đã rất háo hức.
+I was shy [when I was young].|Hồi nhỏ tôi nhút nhát.
+F: I was born in ___.|Tôi sinh ra ở ___.|Hanoi,Nghe An,Hai Phong
+F: Last night I was ___.|Tối qua tôi ___.|tired,happy,bored
+F: When I was young I was ___.|Hồi nhỏ tôi ___.|shy,naughty,happy
+#14
+I [visited] my grandmother.|Tôi đã đi thăm bà.
+We [played] football.|Chúng tôi đã chơi bóng đá.
+I [watched] a movie last night.|Tối qua tôi đã xem một bộ phim.
+I [worked] on Saturday.|Thứ Bảy tôi đã làm việc.
+She [cooked] dinner.|Cô ấy đã nấu bữa tối.
+We [walked] in the park.|Chúng tôi đã đi dạo trong công viên.
+I [cleaned] my room.|Tôi đã dọn phòng.
+We [stayed] at home.|Chúng tôi đã ở nhà.
+I [finished] my work.|Tôi đã làm xong việc.
+I [didn't] work on Sunday.|Chủ nhật tôi đã không làm việc.
+[Did] you watch the game?|Bạn có xem trận đấu không?
+Yes, I [did].|Có, tôi có xem.
+The movie [started] at eight.|Bộ phim bắt đầu lúc tám giờ.
+She [invited] me to her party.|Cô ấy đã mời tôi đến bữa tiệc của cô ấy.
+How was your [weekend]?|Cuối tuần của bạn thế nào?
+F: Last weekend I ___.|Cuối tuần trước tôi ___.|stayed at home,visited my parents,played football
+F: Last night I ___.|Tối qua tôi ___.|cooked dinner,watched TV,relaxed
+F: Did you ___ last weekend?|Cuối tuần trước bạn có ___ không?|work,travel,play games
+#15
+How was your [trip]?|Chuyến đi của bạn thế nào?
+We went on [holiday] in June.|Chúng tôi đi nghỉ vào tháng Sáu.
+We stayed at a small [hotel].|Chúng tôi ở một khách sạn nhỏ.
+I [went] to Da Lat.|Tôi đã đi Đà Lạt.
+We [had] a great time.|Chúng tôi đã có khoảng thời gian rất vui.
+I [ate] seafood.|Tôi đã ăn hải sản.
+We climbed a [mountain].|Chúng tôi đã leo núi.
+I bought two [tickets].|Tôi đã mua hai vé.
+Where is my [passport]?|Hộ chiếu của tôi đâu?
+I [bought] a hat.|Tôi đã mua một cái mũ.
+She [took] a lot of photos.|Cô ấy đã chụp rất nhiều ảnh.
+We [saw] the sea.|Chúng tôi đã ngắm biển.
+I [booked] a room.|Tôi đã đặt một phòng.
+The [flight] was late.|Chuyến bay bị trễ.
+I bought a [souvenir].|Tôi đã mua một món quà lưu niệm.
+F: Last year I went to ___.|Năm ngoái tôi đã đi ___.|Da Lat,Phu Quoc,Sa Pa
+F: I bought a ___.|Tôi đã mua một ___.|hat,souvenir,T-shirt
+F: We stayed at a ___.|Chúng tôi đã ở ___.|hotel,homestay,friend's house
+#16
+What is your [plan]?|Kế hoạch của bạn là gì?
+I think about the [future].|Tôi nghĩ về tương lai.
+I am going to travel [next week].|Tuần sau tôi sẽ đi du lịch.
+I am [going] to learn English.|Tôi định học tiếng Anh.
+She [is] going to buy a car.|Cô ấy định mua ô tô.
+We are going to [visit] Hue.|Chúng tôi định đi thăm Huế.
+My [goal] is to speak English.|Mục tiêu của tôi là nói được tiếng Anh.
+I have a big [dream].|Tôi có một ước mơ lớn.
+I [hope] you are well.|Tôi mong bạn khỏe.
+I [will] call you later.|Tôi sẽ gọi cho bạn sau.
+It will [rain] tomorrow.|Ngày mai trời sẽ mưa.
+I [won't] be late.|Tôi sẽ không đến muộn.
+[Maybe] I will go.|Có lẽ tôi sẽ đi.
+See you [soon].|Hẹn sớm gặp lại.
+I need to [prepare] for the meeting.|Tôi cần chuẩn bị cho cuộc họp.
+F: Next year I am going to ___.|Năm sau tôi định ___.|travel,learn English,buy a car
+F: My goal is to ___.|Mục tiêu của tôi là ___.|speak English,read books,work abroad
+F: Tomorrow I will ___.|Ngày mai tôi sẽ ___.|call my mother,cook dinner,go to work
+#17
+I am a [graphic designer].|Tôi là nhà thiết kế đồ họa.
+I design a [book cover].|Tôi thiết kế một bìa sách.
+This [poster] is great.|Tấm áp phích này rất đẹp.
+I [design] books every day.|Ngày nào tôi cũng thiết kế sách.
+I am [making] a poster now.|Bây giờ tôi đang làm một tấm áp phích.
+I [finished] the layout yesterday.|Hôm qua tôi đã làm xong phần dàn trang.
+I need a new [banner].|Tôi cần một banner mới.
+My [client] likes blue.|Khách hàng của tôi thích màu xanh dương.
+Thank you for your [feedback].|Cảm ơn góp ý của bạn.
+I like design [and] I like music.|Tôi thích thiết kế và tôi thích âm nhạc.
+I was tired, [but] I finished it.|Tôi mệt nhưng tôi đã làm xong.
+I study English [because] I need it.|Tôi học tiếng Anh vì tôi cần nó.
+The [deadline] is Friday.|Hạn chót là thứ Sáu.
+This is the first [draft].|Đây là bản nháp đầu tiên.
+She is very [creative].|Cô ấy rất sáng tạo.
+F: I am a ___.|Tôi là ___.|graphic designer,book designer,marketer
+F: I design ___.|Tôi thiết kế ___.|book covers,posters,banners
+F: The deadline is ___.|Hạn chót là ___.|Friday,tomorrow,next week
+#18
+[Health] is important.|Sức khỏe rất quan trọng.
+I have a [headache].|Tôi bị đau đầu.
+She has a [fever].|Cô ấy bị sốt.
+I [can] swim.|Tôi biết bơi.
+I [can't] sleep.|Tôi không ngủ được.
+I [could] run fast when I was young.|Hồi nhỏ tôi chạy rất nhanh.
+I feel [sick].|Tôi thấy mệt trong người.
+Take this [medicine].|Hãy uống thuốc này.
+You need to [rest].|Bạn cần nghỉ ngơi.
+You [should] see a doctor.|Bạn nên đi khám bác sĩ.
+You [shouldn't] work late.|Bạn không nên làm việc muộn.
+You should drink more [water].|Bạn nên uống nhiều nước hơn.
+I want to be [healthy].|Tôi muốn khỏe mạnh.
+I have [back pain].|Tôi bị đau lưng.
+I have a lot of [stress] at work.|Tôi bị nhiều áp lực trong công việc.
+F: I have a ___.|Tôi bị ___.|headache,fever,cough
+F: You should ___.|Bạn nên ___.|rest,see a doctor,drink water
+F: I can ___.|Tôi biết ___.|swim,cook,draw
+#19
+I have a good [feeling].|Tôi có cảm giác tốt.
+Don't be [angry].|Đừng giận nhé.
+I am [worried] about my son.|Tôi lo cho con trai tôi.
+The movie was [boring].|Bộ phim rất chán.
+I was [bored].|Tôi đã thấy chán.
+This book is [interesting].|Quyển sách này rất thú vị.
+I am [proud] of you.|Tôi tự hào về bạn.
+I was [surprised].|Tôi đã rất ngạc nhiên.
+I feel [relaxed].|Tôi thấy thư thái.
+Music [makes] me happy.|Âm nhạc làm tôi vui.
+Rain makes me [sad].|Mưa làm tôi buồn.
+Long meetings make me [tired].|Họp lâu làm tôi mệt.
+I was [disappointed].|Tôi đã thất vọng.
+Stay [calm].|Hãy bình tĩnh.
+I feel [stressed] today.|Hôm nay tôi thấy căng thẳng.
+F: Today I feel ___.|Hôm nay tôi thấy ___.|happy,tired,relaxed
+F: ___ makes me happy.|___ làm tôi vui.|Music,Coffee,My family
+F: The movie was ___.|Bộ phim ___.|interesting,boring,exciting
+#20
+Can I see the [menu]?|Cho tôi xem thực đơn được không?
+Are you ready to [order]?|Anh chị gọi món chưa ạ?
+Can I have the [bill], please?|Cho tôi xin hóa đơn nhé.
+I [would] like a coffee.|Tôi muốn một ly cà phê.
+[Would] you like some tea?|Bạn có muốn uống trà không?
+I'd [like] the chicken, please.|Cho tôi món gà nhé.
+I have a [reservation].|Tôi đã đặt bàn.
+For the [main course], I want fish.|Món chính tôi muốn ăn cá.
+Do you want [dessert]?|Bạn có muốn ăn tráng miệng không?
+Would you like to [come] to dinner?|Bạn có muốn đến ăn tối không?
+Yes, I'd [love] to.|Vâng, tôi rất muốn.
+Sorry, I [can't].|Xin lỗi, tôi không đi được.
+Is it [spicy]?|Món này có cay không?
+I am [vegetarian].|Tôi ăn chay.
+What do you [recommend]?|Bạn gợi ý món gì?
+F: I'd like ___, please.|Cho tôi ___ nhé.|a coffee,the fish,some water
+F: Would you like to ___?|Bạn có muốn ___ không?|come to dinner,watch a movie,have coffee
+F: For dessert I want ___.|Món tráng miệng tôi muốn ___.|ice cream,fruit,cake
+#21
+Let's [compare] the two designs.|Hãy so sánh hai thiết kế.
+This one is [better].|Cái này tốt hơn.
+The bus is [cheaper] than a taxi.|Xe buýt rẻ hơn taxi.
+My room is [bigger] than yours.|Phòng tôi to hơn phòng bạn.
+Today is [hotter] than yesterday.|Hôm nay nóng hơn hôm qua.
+He is taller [than] me.|Anh ấy cao hơn tôi.
+Make the logo [bigger].|Làm logo to hơn.
+This blue is [darker].|Màu xanh này đậm hơn.
+The text is [clearer] now.|Bây giờ chữ rõ hơn rồi.
+This phone is [more] expensive.|Điện thoại này đắt hơn.
+English is more [difficult] than math.|Tiếng Anh khó hơn toán.
+This design is more [modern].|Thiết kế này hiện đại hơn.
+It is [more expensive] than I thought.|Nó đắt hơn tôi nghĩ.
+I drink [less] coffee now.|Bây giờ tôi uống ít cà phê hơn.
+What is the [difference]?|Khác nhau ở chỗ nào?
+F: This one is ___ than that one.|Cái này ___ hơn cái kia.|cheaper,bigger,better
+F: My city is ___ than my hometown.|Thành phố của tôi ___ hơn quê tôi.|bigger,busier,more expensive
+F: Make the text ___.|Làm chữ ___ hơn.|bigger,darker,clearer
+#22
+You are the [best].|Bạn là nhất.
+It was the [worst] day.|Đó là ngày tệ nhất.
+This is [the most popular] app.|Đây là ứng dụng phổ biến nhất.
+He is the [tallest] in my family.|Anh ấy cao nhất nhà tôi.
+This is the [cheapest] one.|Đây là cái rẻ nhất.
+It is the most [beautiful] city.|Đó là thành phố đẹp nhất.
+He is a [famous] singer.|Anh ấy là ca sĩ nổi tiếng.
+Pho is my [favorite] food.|Phở là món tôi thích nhất.
+Who is the [winner]?|Ai là người thắng?
+I am [as] tall as my brother.|Tôi cao bằng anh trai tôi.
+This is as good [as] that.|Cái này tốt bằng cái kia.
+It is not as [expensive] as I thought.|Nó không đắt như tôi nghĩ.
+Which one do you [choose]?|Bạn chọn cái nào?
+This color is [perfect].|Màu này hoàn hảo.
+Her style is [unique].|Phong cách của cô ấy rất độc đáo.
+F: ___ is my favorite food.|___ là món tôi thích nhất.|Pho,Bun cha,Banh mi
+F: The best day of the week is ___.|Ngày tuyệt nhất trong tuần là ___.|Friday,Saturday,Sunday
+F: I am as ___ as my father.|Tôi ___ bằng bố tôi.|tall,busy,funny
+#23
+I have a lot of [experience].|Tôi có nhiều kinh nghiệm.
+Have you [ever] been to Japan?|Bạn đã bao giờ đến Nhật chưa?
+I have [never] eaten sushi.|Tôi chưa bao giờ ăn sushi.
+I [have] visited Hue.|Tôi đã từng đến Huế.
+She has [been] to Korea.|Cô ấy đã từng đến Hàn Quốc.
+[Have] you ever tried durian?|Bạn đã bao giờ ăn sầu riêng chưa?
+I haven't eaten [yet].|Tôi chưa ăn.
+I want to [achieve] my goals.|Tôi muốn đạt được mục tiêu của mình.
+I have [learned] a lot.|Tôi đã học được rất nhiều.
+I have [already] finished.|Tôi đã làm xong rồi.
+Have you sent the email [yet]?|Bạn đã gửi email chưa?
+She has [just] called me.|Cô ấy vừa gọi cho tôi.
+I have [tried] yoga.|Tôi đã thử tập yoga.
+Don't be afraid to [fail].|Đừng sợ thất bại.
+Design is a useful [skill].|Thiết kế là một kỹ năng hữu ích.
+F: I have been to ___.|Tôi đã từng đến ___.|Da Nang,Bangkok,Seoul
+F: I have never ___.|Tôi chưa bao giờ ___.|eaten sushi,been abroad,seen snow
+F: I have just ___.|Tôi vừa ___.|finished work,had dinner,woken up
+#24
+I have lived here [since] 2020.|Tôi sống ở đây từ năm 2020.
+I have worked here [for] five years.|Tôi đã làm việc ở đây được năm năm.
+I have been busy [recently].|Gần đây tôi bận.
+I have known her [for] ten years.|Tôi quen cô ấy được mười năm rồi.
+She has worked here [since] May.|Cô ấy làm ở đây từ tháng Năm.
+How [long] have you lived here?|Bạn sống ở đây bao lâu rồi?
+I have [already] read this book.|Tôi đã đọc quyển sách này rồi.
+I want to change my [career].|Tôi muốn đổi nghề.
+My English has [improved].|Tiếng Anh của tôi đã tiến bộ.
+I [went] to Hue last year.|Năm ngoái tôi đã đi Huế.
+I have [been] to Hue twice.|Tôi đã đến Huế hai lần.
+I [saw] him yesterday.|Hôm qua tôi đã gặp anh ấy.
+A lot has [changed].|Nhiều thứ đã thay đổi.
+I have made good [progress].|Tôi đã tiến bộ nhiều.
+I started learning English last [month].|Tôi bắt đầu học tiếng Anh từ tháng trước.
+F: I have lived in ___ for five years.|Tôi đã sống ở ___ được năm năm.|Hanoi,Ho Chi Minh City,Da Nang
+F: I have worked here since ___.|Tôi làm ở đây từ ___.|2020,2022,last year
+F: I have studied English for ___.|Tôi đã học tiếng Anh được ___.|two months,six months,one year
+#25
+I use this [app] every day.|Tôi dùng ứng dụng này mỗi ngày.
+Please [update] the software.|Vui lòng cập nhật phần mềm.
+[Download] the file here.|Tải tệp xuống ở đây.
+I [must] finish this today.|Tôi phải làm xong việc này hôm nay.
+She [has] to work on Saturday.|Cô ấy phải làm việc vào thứ Bảy.
+You have [to] log in first.|Bạn phải đăng nhập trước.
+[Upload] your photo here.|Tải ảnh của bạn lên đây.
+I forgot my [password].|Tôi quên mật khẩu.
+I have a new [account].|Tôi có một tài khoản mới.
+You [don't] have to pay.|Bạn không phải trả tiền.
+You [mustn't] share your password.|Bạn không được chia sẻ mật khẩu.
+We don't have to [wait].|Chúng ta không cần phải chờ.
+[Share] this post with your friends.|Chia sẻ bài này với bạn bè.
+She has many [followers].|Cô ấy có nhiều người theo dõi.
+Open the [settings].|Mở phần cài đặt.
+F: I use ___ every day.|Tôi dùng ___ mỗi ngày.|Facebook,Zalo,Canva
+F: I must ___ today.|Hôm nay tôi phải ___.|finish my work,call my client,update the app
+F: You don't have to ___.|Bạn không cần phải ___.|pay,wait,log in
+#26
+Did you see the [news]?|Bạn đã xem tin tức chưa?
+What [happened]?|Chuyện gì đã xảy ra?
+There was an [accident].|Đã có một vụ tai nạn.
+I [was] sleeping at ten.|Lúc mười giờ tôi đang ngủ.
+They were [watching] TV.|Họ đang xem TV.
+What [were] you doing?|Lúc đó bạn đang làm gì?
+I read an [article] about AI.|Tôi đã đọc một bài báo về AI.
+Read the [headline].|Đọc tiêu đề.
+She wrote a [report].|Cô ấy đã viết một bản báo cáo.
+I was cooking [when] he called.|Tôi đang nấu ăn thì anh ấy gọi.
+[While] I was walking, it started to rain.|Trong lúc tôi đang đi bộ thì trời đổ mưa.
+The phone rang [while] I was working.|Điện thoại reo trong lúc tôi đang làm việc.
+It was a big [event].|Đó là một sự kiện lớn.
+What is the [reason]?|Lý do là gì?
+The [result] was good.|Kết quả tốt.
+F: At eight last night I was ___.|Lúc tám giờ tối qua tôi đang ___.|cooking,watching TV,working
+F: I was ___ when you called.|Tôi đang ___ thì bạn gọi.|sleeping,driving,eating
+F: I read an article about ___.|Tôi đã đọc một bài báo về ___.|AI,design,health
+#27
+We must protect the [environment].|Chúng ta phải bảo vệ môi trường.
+Air [pollution] is bad here.|Ô nhiễm không khí ở đây rất nặng.
+I [recycle] paper.|Tôi tái chế giấy.
+[If] it rains, I will stay home.|Nếu trời mưa, tôi sẽ ở nhà.
+If you study, you [will] pass.|Nếu bạn học, bạn sẽ đỗ.
+If I have time, I will [call] you.|Nếu có thời gian, tôi sẽ gọi cho bạn.
+Don't use [plastic] bags.|Đừng dùng túi ni lông.
+[Save] water.|Hãy tiết kiệm nước.
+Turn off the light to save [energy].|Tắt đèn để tiết kiệm năng lượng.
+I won't go [unless] you come.|Tôi sẽ không đi trừ khi bạn đi cùng.
+[Unless] it rains, we will play.|Nếu trời không mưa, chúng tôi sẽ chơi.
+You will be late unless you [hurry].|Bạn sẽ muộn nếu không nhanh lên.
+The [climate] is changing.|Khí hậu đang thay đổi.
+Let's plant a [tree].|Hãy trồng một cái cây.
+We should [reduce] waste.|Chúng ta nên giảm rác thải.
+F: If it rains I will ___.|Nếu trời mưa tôi sẽ ___.|stay home,read a book,watch a movie
+F: I recycle ___.|Tôi tái chế ___.|paper,plastic bottles,cans
+F: We should save ___.|Chúng ta nên tiết kiệm ___.|water,energy,paper
+#28
+I [wish] I could fly.|Ước gì tôi biết bay.
+[Imagine] you are a bird.|Hãy tưởng tượng bạn là một con chim.
+If I were [rich], I would travel.|Nếu tôi giàu, tôi sẽ đi du lịch.
+If I [had] money, I would buy a house.|Nếu tôi có tiền, tôi sẽ mua nhà.
+If I were you, I [would] rest.|Nếu tôi là bạn, tôi sẽ nghỉ ngơi.
+If I [were] a bird, I would fly.|Nếu tôi là chim, tôi sẽ bay.
+I want to work [abroad].|Tôi muốn làm việc ở nước ngoài.
+I want my [own] company.|Tôi muốn có công ty riêng.
+This is a good [opportunity].|Đây là một cơ hội tốt.
+I wish I [had] more time.|Ước gì tôi có nhiều thời gian hơn.
+I wish I [could] speak English.|Ước gì tôi nói được tiếng Anh.
+I wish I [lived] near the sea.|Ước gì tôi sống gần biển.
+[If I were you], I would try.|Nếu tôi là bạn, tôi sẽ thử.
+I love [freedom].|Tôi yêu tự do.
+I like a healthy [lifestyle].|Tôi thích lối sống lành mạnh.
+F: If I were rich I would ___.|Nếu tôi giàu tôi sẽ ___.|travel,buy a house,help my parents
+F: I wish I had ___.|Ước gì tôi có ___.|more time,a car,a big house
+F: If I were you I would ___.|Nếu tôi là bạn tôi sẽ ___.|rest,try it,ask the teacher
+#29
+I am taking an English [course].|Tôi đang học một khóa tiếng Anh.
+Today's [lesson] is easy.|Bài học hôm nay dễ.
+I have an [exam] tomorrow.|Ngày mai tôi có bài thi.
+English [is] spoken here.|Ở đây người ta nói tiếng Anh.
+The books are [printed] in Hanoi.|Những quyển sách được in ở Hà Nội.
+This room is [cleaned] every day.|Phòng này được dọn mỗi ngày.
+The [lecture] starts at nine.|Bài giảng bắt đầu lúc chín giờ.
+I study [online].|Tôi học trực tuyến.
+I got a good [grade].|Tôi được điểm tốt.
+The class is taught [by] Ms. Thu.|Lớp này do cô Thu dạy.
+Coffee is [grown] in Dak Lak.|Cà phê được trồng ở Đắk Lắk.
+The exam is [held] in June.|Kỳ thi được tổ chức vào tháng Sáu.
+I [revise] before the exam.|Tôi ôn bài trước kỳ thi.
+[Practice] makes perfect.|Có công mài sắt có ngày nên kim.
+Reading gives you [knowledge].|Đọc sách mang lại cho bạn kiến thức.
+F: I am taking a ___ course.|Tôi đang học một khóa ___.|English,design,marketing
+F: ___ is grown in Vietnam.|___ được trồng ở Việt Nam.|Coffee,Rice,Tea
+F: I study ___.|Tôi học ___.|online,at home,at night
+#30
+The [process] is simple.|Quy trình này đơn giản.
+This is the first [step].|Đây là bước đầu tiên.
+We [print] books.|Chúng tôi in sách.
+The book [was] printed last week.|Quyển sách đã được in tuần trước.
+The poster was [designed] by Lan.|Tấm áp phích do Lan thiết kế.
+The files were [sent] yesterday.|Các tệp đã được gửi hôm qua.
+Please [edit] this text.|Vui lòng biên tập đoạn văn này.
+[Check] the spelling.|Kiểm tra chính tả.
+The client [approved] the design.|Khách hàng đã duyệt thiết kế.
+[First], write the text.|Đầu tiên, viết nội dung.
+[Next], design the layout.|Tiếp theo, dàn trang.
+[Then], check the colors.|Sau đó, kiểm tra màu sắc.
+We [deliver] the books on Monday.|Chúng tôi giao sách vào thứ Hai.
+The [quality] is very good.|Chất lượng rất tốt.
+[Finally], print the book.|Cuối cùng, in sách.
+F: First ___.|Đầu tiên ___.|write the text,choose a font,check the file
+F: The book was ___ last week.|Quyển sách đã được ___ tuần trước.|printed,designed,published
+F: Please ___ this file.|Vui lòng ___ tệp này.|check,edit,send
+#31
+Don't judge by [appearance].|Đừng đánh giá qua vẻ bề ngoài.
+He has a good [personality].|Anh ấy có tính cách tốt.
+My team is [friendly].|Nhóm của tôi rất thân thiện.
+She is the teacher [who] helped me.|Cô ấy là giáo viên đã giúp tôi.
+This is the book [which] I like.|Đây là quyển sách mà tôi thích.
+I have a friend [who] lives in Hue.|Tôi có một người bạn sống ở Huế.
+A good teacher is [patient].|Giáo viên giỏi thì kiên nhẫn.
+Be [confident].|Hãy tự tin.
+He is very [honest].|Anh ấy rất trung thực.
+This is the café [where] we met.|Đây là quán cà phê nơi chúng ta gặp nhau.
+I have a friend [whose] father is a doctor.|Tôi có một người bạn có bố là bác sĩ.
+That is the office [where] I work.|Đó là văn phòng nơi tôi làm việc.
+She is [smart].|Cô ấy thông minh.
+Be [careful]!|Cẩn thận nhé!
+He is a [reliable] person.|Anh ấy là người đáng tin cậy.
+F: My best friend is ___.|Bạn thân của tôi ___.|friendly,funny,honest
+F: I am a ___ person.|Tôi là người ___.|hard-working,creative,careful
+F: This is the place where I ___.|Đây là nơi tôi ___.|work,live,study
+#32
+I will [call] you later.|Tôi sẽ gọi cho bạn sau.
+I got your [message].|Tôi đã nhận được tin nhắn của bạn.
+[Hold on], please.|Vui lòng giữ máy.
+She [said] she was busy.|Cô ấy nói cô ấy đang bận.
+He said he [was] tired.|Anh ấy nói anh ấy mệt.
+He [told] me he was late.|Anh ấy bảo tôi là anh ấy đến muộn.
+Can I [leave a message]?|Tôi để lại lời nhắn được không?
+Please see the [attachment].|Vui lòng xem tệp đính kèm.
+Please [reply] soon.|Vui lòng trả lời sớm.
+Can you tell me [where] the office is?|Bạn có thể cho tôi biết văn phòng ở đâu không?
+Do you know [what] time it is?|Bạn có biết mấy giờ rồi không?
+I wonder [if] you can help me.|Không biết bạn có thể giúp tôi không.
+Write the [subject] of the email.|Viết tiêu đề email.
+Best [regards], Trung.|Trân trọng, Trung.
+Please [confirm] the time.|Vui lòng xác nhận thời gian.
+F: Can I speak to ___ please?|Cho tôi nói chuyện với ___ được không?|Lan,Mr. Nam,the manager
+F: She said she was ___.|Cô ấy nói cô ấy ___.|busy,tired,at home
+F: Please ___ the time.|Vui lòng ___ thời gian.|confirm,check,change
+#33
+I have a job [interview] today.|Hôm nay tôi có buổi phỏng vấn xin việc.
+My [strength] is design.|Điểm mạnh của tôi là thiết kế.
+I want to [apply] for this job.|Tôi muốn ứng tuyển công việc này.
+You are a designer, [aren't] you?|Bạn là nhà thiết kế phải không?
+It's hot today, [isn't] it?|Hôm nay nóng nhỉ?
+You like coffee, [don't] you?|Bạn thích cà phê đúng không?
+I am applying for this [position].|Tôi đang ứng tuyển vị trí này.
+I have five years of [experience].|Tôi có năm năm kinh nghiệm.
+Here is my [portfolio].|Đây là hồ sơ năng lực của tôi.
+I am [good] at design.|Tôi giỏi thiết kế.
+I am not good [at] speaking.|Tôi nói chưa giỏi.
+I am [learning] to speak better.|Tôi đang học để nói tốt hơn.
+I am [responsible for] book design.|Tôi phụ trách thiết kế sách.
+I like [teamwork].|Tôi thích làm việc nhóm.
+What is the [salary]?|Mức lương là bao nhiêu?
+F: I am good at ___.|Tôi giỏi ___.|design,drawing,teamwork
+F: I have ___ years of experience.|Tôi có ___ năm kinh nghiệm.|two,five,ten
+F: I am responsible for ___.|Tôi phụ trách ___.|book design,posters,marketing
+#34
+I have a [presentation] today.|Hôm nay tôi có buổi thuyết trình.
+Look at this [slide].|Hãy nhìn slide này.
+Let me [introduce] myself.|Cho phép tôi giới thiệu bản thân.
+It is cheap, [so] people like it.|Nó rẻ nên mọi người thích.
+I chose blue [because] it is calm.|Tôi chọn màu xanh vì nó tạo cảm giác bình yên.
+It is fast. It is [also] cheap.|Nó nhanh. Nó cũng rẻ.
+My [main point] is simple.|Ý chính của tôi rất đơn giản.
+Here is an [example].|Đây là một ví dụ.
+In [conclusion], design is important.|Tóm lại, thiết kế rất quan trọng.
+Today I will [talk] about colors.|Hôm nay tôi sẽ nói về màu sắc.
+[First], let's look at the problem.|Đầu tiên, hãy xem vấn đề.
+Thank you for [listening].|Cảm ơn mọi người đã lắng nghe.
+Do you have any [questions]?|Mọi người có câu hỏi nào không?
+It is good. [However], it is expensive.|Nó tốt. Tuy nhiên, nó đắt.
+[Although] it was hard, I finished it.|Mặc dù khó nhưng tôi đã làm xong.
+F: Today I will talk about ___.|Hôm nay tôi sẽ nói về ___.|colors,my project,our brand
+F: Here is an example of ___.|Đây là một ví dụ về ___.|a good poster,a book cover,a logo
+F: It is cheap. However it is ___.|Nó rẻ. Tuy nhiên nó ___.|slow,small,old
+#35
+Let's [review] the lesson.|Hãy ôn lại bài.
+It's OK to make a [mistake].|Mắc lỗi cũng không sao.
+Is this answer [correct]?|Câu trả lời này đúng không?
+I have [studied] English for a year.|Tôi đã học tiếng Anh được một năm.
+My English is [better] now.|Bây giờ tiếng Anh của tôi tốt hơn.
+If I practice, I [will] improve.|Nếu tôi luyện tập, tôi sẽ tiến bộ.
+She has a nice [accent].|Giọng của cô ấy rất hay.
+I learn new [vocabulary] every day.|Tôi học từ vựng mới mỗi ngày.
+My [pronunciation] is getting better.|Phát âm của tôi đang tốt dần lên.
+This book was [written] by my teacher.|Quyển sách này do thầy tôi viết.
+She is the friend [who] helps me.|Cô ấy là người bạn giúp đỡ tôi.
+He said he [was] happy.|Anh ấy nói anh ấy vui.
+[Listening] is hard for me.|Nghe là phần khó với tôi.
+I need more [confidence].|Tôi cần tự tin hơn.
+My [motivation] is my family.|Động lực của tôi là gia đình.
+F: My ___ is getting better.|___ của tôi đang tốt dần lên.|pronunciation,listening,speaking
+F: ___ is hard for me.|___ là phần khó với tôi.|Grammar,Listening,Speaking
+F: My motivation is ___.|Động lực của tôi là ___.|my family,my job,my dream
+#36
+The [visual] is strong.|Hình ảnh này rất mạnh.
+Remove this [element].|Bỏ thành phần này đi.
+Use a simple [shape].|Dùng một hình khối đơn giản.
+The design is [clean].|Thiết kế gọn gàng.
+The colors are too [bright].|Màu sắc quá chói.
+The layout looks [modern].|Bố cục trông hiện đại.
+Add more [contrast].|Tăng độ tương phản.
+The page has good [balance].|Trang có sự cân bằng tốt.
+Check the [alignment].|Kiểm tra căn chỉnh.
+I [suggest] using blue.|Tôi đề xuất dùng màu xanh dương.
+We [could] make the logo bigger.|Chúng ta có thể làm logo to hơn.
+I suggest [adding] more space.|Tôi đề xuất thêm khoảng trống.
+Use more [white space].|Dùng nhiều khoảng trắng hơn.
+Here is the [mockup].|Đây là bản mockup.
+I like this [concept].|Tôi thích ý tưởng này.
+F: The design looks ___.|Thiết kế trông ___.|clean,modern,simple
+F: I suggest using ___.|Tôi đề xuất dùng ___.|blue,a bigger font,more white space
+F: We could ___.|Chúng ta có thể ___.|add more contrast,make the logo bigger,remove this line
+#37
+I like this [typeface].|Tôi thích kiểu chữ này.
+Change the [font].|Đổi phông chữ.
+Use a [serif] font for the book.|Dùng phông có chân cho sách.
+Change the font [size].|Đổi cỡ chữ.
+Check the [page] number.|Kiểm tra số trang.
+The book [cover] is ready.|Bìa sách đã xong.
+Make the title [bold].|Làm tiêu đề in đậm.
+Use [italic] for the quote.|Dùng chữ nghiêng cho trích dẫn.
+Fix the [kerning] here.|Sửa khoảng cách giữa hai chữ cái ở đây.
+The title should be [bigger].|Tiêu đề nên to hơn.
+This font is [easier] to read.|Phông này dễ đọc hơn.
+Make the text [smaller].|Làm chữ nhỏ hơn.
+Increase the [leading].|Tăng khoảng cách dòng.
+The [headline] is too long.|Tiêu đề quá dài.
+Good [readability] is important.|Dễ đọc là điều quan trọng.
+F: Make the title ___.|Làm tiêu đề ___.|bold,bigger,italic
+F: Use a ___ font.|Dùng phông ___.|serif,sans-serif,bold
+F: The headline is too ___.|Tiêu đề quá ___.|long,small,big
+#38
+I like this color [palette].|Tôi thích bảng màu này.
+Lower the [saturation].|Giảm độ bão hòa.
+Increase the [brightness].|Tăng độ sáng.
+[Move] the logo to the left.|Di chuyển logo sang trái.
+[Change] the color to red.|Đổi màu sang đỏ.
+[Make] the image bigger.|Làm ảnh to hơn.
+Use a blue [gradient].|Dùng dải chuyển màu xanh.
+Follow the [grid].|Bám theo lưới.
+The [margin] is too small.|Lề quá hẹp.
+Put the logo [at] the top.|Đặt logo ở trên cùng.
+The text is [in] the middle.|Chữ ở chính giữa.
+Put the title [above] the image.|Đặt tiêu đề phía trên ảnh.
+Add more [spacing] here.|Thêm khoảng cách ở đây.
+The [focal point] is the face.|Điểm nhấn là khuôn mặt.
+Add a 3 mm [bleed].|Thêm 3 mm tràn lề.
+F: Move the logo to the ___.|Di chuyển logo sang ___.|left,right,top
+F: Change the color to ___.|Đổi màu sang ___.|red,blue,green
+F: Put the title ___ the image.|Đặt tiêu đề ___ ảnh.|above,below,on
+#39
+Go to the next [page].|Sang trang tiếp theo.
+Look at this [spread].|Xem trang đôi này.
+Edit the [master page].|Sửa trang mẫu.
+The text [is] placed in a frame.|Chữ được đặt trong một khung.
+The images are [linked].|Các hình ảnh được liên kết.
+The file was [exported] to PDF.|Tệp đã được xuất ra PDF.
+Apply a [character style].|Áp dụng kiểu ký tự.
+Draw a [text frame].|Vẽ một khung chữ.
+There is [overset text].|Có chữ bị tràn khung.
+[If] the text is long, add a page.|Nếu chữ dài, hãy thêm trang.
+If there is an error, the file [won't] export.|Nếu có lỗi, tệp sẽ không xuất được.
+If you change the style, all titles [will] change.|Nếu bạn đổi kiểu, tất cả tiêu đề sẽ thay đổi.
+Update the [table of contents].|Cập nhật mục lục.
+[Export] the file to PDF.|Xuất tệp ra PDF.
+Run [preflight] before printing.|Chạy kiểm tra preflight trước khi in.
+F: Export the file to ___.|Xuất tệp ra ___.|PDF,JPG,PNG
+F: Apply the ___ style.|Áp dụng kiểu ___.|title,body text,caption
+F: If the text is long ___.|Nếu chữ dài thì ___.|add a page,make the font smaller,cut some words
+#40
+Choose the Pen [tool].|Chọn công cụ Pen.
+Hide this [layer].|Ẩn layer này.
+[Select] the image.|Chọn hình ảnh.
+[Go] to File.|Vào menu File.
+[Click] Save.|Bấm Save.
+Select the text, [then] click Bold.|Chọn chữ, rồi bấm Bold.
+[Crop] the photo.|Cắt ảnh.
+[Resize] the image.|Đổi kích thước ảnh.
+The [resolution] is too low.|Độ phân giải quá thấp.
+[Why] is the file so big?|Tại sao tệp nặng thế?
+How do I [fix] this error?|Tôi sửa lỗi này thế nào?
+The app [doesn't] open.|Ứng dụng không mở được.
+Open the Layers [panel].|Mở bảng Layers.
+Press Ctrl+Z to [undo].|Nhấn Ctrl+Z để hoàn tác.
+Click [Save As].|Bấm Save As.
+F: Go to ___.|Vào menu ___.|File,Edit,Window
+F: ___ the image.|___ hình ảnh.|Crop,Resize,Select
+F: How do I ___?|Làm sao để ___?|fix this error,undo,save as PDF
+#41
+Please send me the [brief].|Vui lòng gửi tôi bản brief.
+What is the main [requirement]?|Yêu cầu chính là gì?
+This is the second [round].|Đây là vòng sửa thứ hai.
+I [like] the colors, but the text is small.|Tôi thích màu sắc, nhưng chữ hơi nhỏ.
+[Could] you make the logo bigger?|Bạn có thể làm logo to hơn không?
+Maybe we [could] try red.|Có lẽ chúng ta có thể thử màu đỏ.
+I like [option] B.|Tôi thích phương án B.
+The client [approved] it.|Khách hàng đã duyệt.
+Can you [clarify] this point?|Bạn có thể làm rõ ý này không?
+Do you [mean] the blue one?|Ý bạn là cái màu xanh phải không?
+Just to [confirm], the deadline is Friday.|Xin xác nhận lại, hạn chót là thứ Sáu.
+So you [want] a bigger title?|Vậy bạn muốn tiêu đề to hơn à?
+What is the [budget]?|Ngân sách là bao nhiêu?
+Let's check the [timeline].|Hãy xem lại tiến độ.
+This is outside the [scope].|Việc này nằm ngoài phạm vi.
+F: I like option ___.|Tôi thích phương án ___.|A,B,C
+F: Could you make the ___ bigger?|Bạn có thể làm ___ to hơn không?|logo,title,image
+F: The deadline is ___ right?|Hạn chót là ___ phải không?|Friday,tomorrow,next Monday
+#42
+I work in [marketing].|Tôi làm marketing.
+We started a new [campaign].|Chúng tôi đã bắt đầu một chiến dịch mới.
+Who is the [target audience]?|Khách hàng mục tiêu là ai?
+I study English [to] get a better job.|Tôi học tiếng Anh để có việc tốt hơn.
+We run ads [to] sell more books.|Chúng tôi chạy quảng cáo để bán thêm sách.
+We changed the price in [order] to sell more.|Chúng tôi đổi giá để bán được nhiều hơn.
+This [product] is new.|Sản phẩm này mới.
+The [conversion] rate is low.|Tỉ lệ chuyển đổi thấp.
+We got 50 new [leads].|Chúng tôi có thêm 50 khách hàng tiềm năng.
+Sales [increased] by 20%.|Doanh số tăng 20%.
+Costs decreased [to] 5 million.|Chi phí giảm xuống còn 5 triệu.
+Sales went up [by] 10%.|Doanh số tăng 10%.
+We run Facebook [ads].|Chúng tôi chạy quảng cáo Facebook.
+The post has high [engagement].|Bài đăng có lượng tương tác cao.
+We need a new [strategy].|Chúng ta cần một chiến lược mới.
+F: Our target audience is ___.|Khách hàng mục tiêu của chúng tôi là ___.|students,parents,teachers
+F: Sales increased by ___.|Doanh số tăng ___.|10%,20%,50%
+F: We run ads to ___.|Chúng tôi chạy quảng cáo để ___.|sell more books,get more leads,reach more people
+#43
+Our [brand] is young.|Thương hiệu của chúng tôi trẻ trung.
+We need a new [logo].|Chúng tôi cần một logo mới.
+I like this [slogan].|Tôi thích khẩu hiệu này.
+Our brand [helps] students learn.|Thương hiệu của chúng tôi giúp học sinh học tập.
+We [believe] in good education.|Chúng tôi tin vào giáo dục tốt.
+Our brand [cares] about students.|Thương hiệu của chúng tôi quan tâm đến học sinh.
+Our [mission] is to help students.|Sứ mệnh của chúng tôi là giúp đỡ học sinh.
+What is our [vision]?|Tầm nhìn của chúng ta là gì?
+Our [tone of voice] is friendly.|Giọng điệu thương hiệu của chúng tôi thân thiện.
+Our brand is [friendly].|Thương hiệu của chúng tôi thân thiện.
+The style is [modern].|Phong cách hiện đại.
+The colors feel [warm].|Màu sắc tạo cảm giác ấm áp.
+Follow the brand [guideline].|Tuân theo bộ quy chuẩn thương hiệu.
+Keep the colors [consistent].|Giữ màu sắc đồng nhất.
+The brand looks [premium].|Thương hiệu trông cao cấp.
+F: Our brand is ___.|Thương hiệu của chúng tôi ___.|friendly,modern,trustworthy
+F: Our mission is to ___.|Sứ mệnh của chúng tôi là ___.|help students,teach well,share knowledge
+F: The colors feel ___.|Màu sắc tạo cảm giác ___.|warm,fresh,calm
+#44
+We post new [content] every day.|Chúng tôi đăng nội dung mới mỗi ngày.
+Write a short [caption].|Viết một chú thích ngắn.
+Add a [hashtag].|Thêm một hashtag.
+[Learn] English in 5 minutes!|Học tiếng Anh trong 5 phút!
+[Save] this post for later.|Lưu bài này để xem sau.
+[Don't] miss this!|Đừng bỏ lỡ!
+I posted a [story].|Tôi đã đăng một story.
+The video went [viral].|Video đã lan truyền mạnh.
+Add a [call to action].|Thêm lời kêu gọi hành động.
+[Which] one do you like?|Bạn thích cái nào?
+What [do] you think?|Bạn nghĩ sao?
+Tell us in the [comments].|Hãy nói cho chúng tôi biết ở phần bình luận.
+[Schedule] the post for 8 p.m.|Hẹn giờ đăng bài lúc 8 giờ tối.
+Check the [insights].|Xem số liệu thống kê.
+Our [audience] loves videos.|Khán giả của chúng tôi thích video.
+F: Learn ___ in 5 minutes!|Học ___ trong 5 phút!|English,design,Canva
+F: Which ___ do you like?|Bạn thích ___ nào?|color,cover,design
+F: Tag a friend who ___.|Gắn thẻ một người bạn ___.|loves books,needs this,studies English
+#45
+I use [artificial intelligence] at work.|Tôi dùng trí tuệ nhân tạo trong công việc.
+Write a clear [prompt].|Viết một câu lệnh rõ ràng.
+[Generate] three ideas.|Tạo ra ba ý tưởng.
+[Write] a short email.|Viết một email ngắn.
+[Summarize] this text.|Tóm tắt đoạn văn này.
+[Translate] this into Vietnamese.|Dịch đoạn này sang tiếng Việt.
+The [output] is too long.|Kết quả quá dài.
+Give the AI more [context].|Cho AI thêm bối cảnh.
+Follow this [instruction].|Làm theo hướng dẫn này.
+The answer [must] be short.|Câu trả lời phải ngắn.
+You [should] use simple words.|Bạn nên dùng từ đơn giản.
+[Don't] use emojis.|Đừng dùng biểu tượng cảm xúc.
+Here is an [example].|Đây là một ví dụ.
+Use a table [format].|Dùng định dạng bảng.
+I want to [automate] my work.|Tôi muốn tự động hóa công việc.
+F: Write a short ___.|Viết một ___ ngắn.|email,caption,story
+F: Translate this into ___.|Dịch đoạn này sang ___.|Vietnamese,English,Korean
+F: Don't use ___.|Đừng dùng ___.|emojis,long sentences,difficult words
+#46
+Draw an [illustration] of a cat.|Vẽ minh họa một con mèo.
+Use a [flat] style.|Dùng phong cách phẳng.
+Make it [realistic].|Làm cho nó chân thực.
+A girl [reading] a book.|Một cô gái đang đọc sách.
+A cat sleeping [on] a sofa.|Một con mèo đang ngủ trên ghế sofa.
+A boy in a classroom, flat [style].|Một cậu bé trong lớp học, phong cách phẳng.
+Use soft [lighting].|Dùng ánh sáng dịu.
+Use a white [background].|Dùng nền trắng.
+Put a tree in the [foreground].|Đặt một cái cây ở tiền cảnh.
+[No] text in the image.|Không có chữ trong ảnh.
+Don't add [extra] people.|Đừng thêm người thừa.
+[Without] shadows.|Không có bóng đổ.
+Use a 16:9 [aspect ratio].|Dùng tỉ lệ khung hình 16:9.
+Keep the same [character].|Giữ nguyên nhân vật.
+Use [clean lines].|Dùng nét sạch.
+F: A student ___ in a classroom.|Một học sinh đang ___ trong lớp học.|reading,writing,smiling
+F: Use a ___ background.|Dùng nền ___.|white,blue,simple
+F: ___ style with clean lines.|Phong cách ___ với nét sạch.|Flat,Watercolor,2D
+#47
+This [script] saves time.|Đoạn script này tiết kiệm thời gian.
+Read the [code] carefully.|Đọc kỹ đoạn code.
+Call this [function].|Gọi hàm này.
+[If] the file is empty, stop.|Nếu tệp trống thì dừng lại.
+If there is an error, show a [message].|Nếu có lỗi, hiện một thông báo.
+If the text is too long, [cut] it.|Nếu chữ quá dài thì cắt bớt.
+I found a [bug].|Tôi đã tìm thấy một lỗi.
+[Run] the script again.|Chạy lại script.
+There is an [error] on line 5.|Có lỗi ở dòng 5.
+This script [creates] a PDF.|Script này tạo ra một tệp PDF.
+This function [checks] the text.|Hàm này kiểm tra chữ.
+This tool [saves] my time.|Công cụ này tiết kiệm thời gian cho tôi.
+Open the [folder].|Mở thư mục.
+The [data] is in Excel.|Dữ liệu nằm trong Excel.
+Use this [template].|Dùng mẫu này.
+F: This script ___ a PDF.|Script này ___ một tệp PDF.|creates,exports,checks
+F: Open the ___.|Mở ___.|file,folder,template
+F: If there is an error ___.|Nếu có lỗi thì ___.|stop,show a message,try again
+#48
+Read the [documentation].|Đọc tài liệu hướng dẫn.
+Follow this [guide].|Làm theo hướng dẫn này.
+This field is [required].|Trường này là bắt buộc.
+The file [is] saved automatically.|Tệp được lưu tự động.
+Click OK to [continue].|Bấm OK để tiếp tục.
+Settings are [stored] in this folder.|Cài đặt được lưu trong thư mục này.
+This is the [default] setting.|Đây là cài đặt mặc định.
+Add a [parameter].|Thêm một tham số.
+Update to the new [version].|Cập nhật lên phiên bản mới.
+[By] default, the color is black.|Mặc định, màu là đen.
+Save the file, [otherwise] you will lose it.|Hãy lưu tệp, nếu không bạn sẽ mất nó.
+It won't work [unless] you log in.|Nó sẽ không chạy nếu bạn không đăng nhập.
+[Install] the app.|Cài đặt ứng dụng.
+This is a new [feature].|Đây là một tính năng mới.
+[Note]: this step is optional.|Lưu ý: bước này không bắt buộc.
+F: This field is ___.|Trường này ___.|required,optional,empty
+F: Update to version ___.|Cập nhật lên phiên bản ___.|2.0,3.1,5.5
+F: By default the ___ is black.|Mặc định ___ có màu đen.|text,line,background
+#49
+Please see the [attached] file.|Vui lòng xem tệp đính kèm.
+I am writing [regarding] the project.|Tôi viết thư về dự án.
+This is a friendly [reminder].|Đây là lời nhắc nhẹ nhàng.
+[Dear] Ms. Lan,|Kính gửi chị Lan,
+I hope you [are] well.|Hy vọng chị khỏe.
+I look forward to [hearing] from you.|Tôi mong sớm nhận được phản hồi của bạn.
+I [appreciate] your help.|Tôi rất cảm kích sự giúp đỡ của bạn.
+Please send the [invoice].|Vui lòng gửi hóa đơn.
+Can you send me a [quote]?|Bạn gửi tôi bảng báo giá được không?
+[Could] you send me the file?|Bạn có thể gửi tôi tệp được không?
+Would you [mind] checking this?|Bạn có phiền kiểm tra cái này không?
+Please let me [know].|Vui lòng cho tôi biết.
+Thank you for the [update].|Cảm ơn bạn đã cập nhật.
+There is an [issue] with the file.|Tệp có vấn đề.
+We will [resolve] it today.|Chúng tôi sẽ giải quyết trong hôm nay.
+F: Dear ___|Kính gửi ___|Ms. Lan,Mr. Nam,Team
+F: I am writing regarding ___.|Tôi viết thư về ___.|the project,the invoice,the meeting
+F: Could you send me the ___?|Bạn có thể gửi tôi ___ được không?|file,quote,invoice
+#50
+This is my [portfolio].|Đây là portfolio của tôi.
+Let me show you a [case study].|Để tôi cho bạn xem một dự án tiêu biểu.
+The [challenge] was time.|Thử thách là thời gian.
+The client [needed] a new cover.|Khách hàng cần một bìa mới.
+My task [was] to design it.|Nhiệm vụ của tôi là thiết kế nó.
+I [created] three options.|Tôi đã tạo ba phương án.
+My [role] was lead designer.|Vai trò của tôi là thiết kế chính.
+The [outcome] was great.|Kết quả rất tốt.
+I [collaborate] with writers.|Tôi cộng tác với các tác giả.
+Sales [increased] by 30%.|Doanh số tăng 30%.
+We sold 5000 [copies].|Chúng tôi đã bán được 5000 bản.
+The page got 2 [million] views.|Trang có 2 triệu lượt xem.
+We [launched] the book in May.|Chúng tôi ra mắt sách vào tháng Năm.
+The [feedback] was positive.|Phản hồi rất tích cực.
+This is my biggest [achievement].|Đây là thành tựu lớn nhất của tôi.
+F: My role was ___.|Vai trò của tôi là ___.|designer,team leader,art director
+F: Sales increased by ___.|Doanh số tăng ___.|20%,30%,50%
+F: The challenge was ___.|Thử thách là ___.|time,budget,quality
+#51
+Here is the [agenda].|Đây là chương trình họp.
+In my [opinion], it is good.|Theo ý kiến của tôi, nó tốt.
+I [agree] with you.|Tôi đồng ý với bạn.
+I [think] we should wait.|Tôi nghĩ chúng ta nên chờ.
+I'm not [sure] about that.|Tôi không chắc về điều đó.
+I see your point, [but] it's too expensive.|Tôi hiểu ý bạn, nhưng nó quá đắt.
+I [suggest] a short break.|Tôi đề xuất nghỉ giải lao ngắn.
+Can we [negotiate] the price?|Chúng ta thương lượng giá được không?
+Let's find a [compromise].|Hãy tìm một giải pháp dung hòa.
+[What] if we pay half now?|Nếu chúng tôi trả một nửa trước thì sao?
+We [can] do it if you wait one week.|Chúng tôi làm được nếu bạn chờ một tuần.
+That [sounds] fair.|Nghe có vẻ hợp lý.
+This is our top [priority].|Đây là ưu tiên hàng đầu của chúng ta.
+Who will write the [minutes]?|Ai sẽ viết biên bản họp?
+I will send a [follow-up] email.|Tôi sẽ gửi email nhắc lại sau cuộc họp.
+F: I agree with ___.|Tôi đồng ý với ___.|you,Lan,the plan
+F: I suggest ___.|Tôi đề xuất ___.|a short break,a new plan,a meeting tomorrow
+F: Our top priority is ___.|Ưu tiên hàng đầu của chúng ta là ___.|quality,the deadline,the client
+#52
+It was a long [journey].|Đó là một hành trình dài.
+Let's [reflect] on this year.|Hãy cùng nhìn lại năm nay.
+Reading is a good [habit].|Đọc sách là một thói quen tốt.
+I [study] English every day.|Tôi học tiếng Anh mỗi ngày.
+A year ago, I [didn't] know English.|Một năm trước, tôi không biết tiếng Anh.
+I have [learned] 700 words.|Tôi đã học được 700 từ.
+[Discipline] is the key.|Kỷ luật là chìa khóa.
+Be [consistent].|Hãy đều đặn.
+I [achieved] my goal.|Tôi đã đạt được mục tiêu.
+Next year, I [will] read English books.|Năm tới, tôi sẽ đọc sách tiếng Anh.
+I am going [to] take an English exam.|Tôi định đi thi một kỳ thi tiếng Anh.
+I [want] to talk with foreign clients.|Tôi muốn nói chuyện với khách hàng nước ngoài.
+What is the [next step]?|Bước tiếp theo là gì?
+I want to reach a higher [level].|Tôi muốn đạt trình độ cao hơn.
+Let's [celebrate]!|Hãy ăn mừng nào!
+F: My new habit is ___.|Thói quen mới của tôi là ___.|reading,studying English,exercising
+F: Next year I will ___.|Năm tới tôi sẽ ___.|read English books,take an exam,work with foreign clients
+F: I am proud of ___.|Tôi tự hào về ___.|my progress,my English,myself
