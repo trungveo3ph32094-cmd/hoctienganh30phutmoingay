@@ -211,6 +211,10 @@ nav .ni,nav .ls{display:none}
 .linkb{background:none;min-height:40px;color:var(--main);text-decoration:underline;font-weight:600}
 .aok{background:var(--okSoft);border-radius:12px;padding:12px;margin-top:10px}.pwshow{font-size:20px;letter-spacing:.5px}
 .about{background:var(--soft);border-radius:14px;padding:4px 14px;margin:0 0 14px;color:var(--ink)}.about summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;color:var(--main)}.about p{margin:4px 0 10px;font-size:14px;line-height:1.55}
+.exrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px;margin-top:8px}.exrow>.note{grid-column:1/-1}
+.exw{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-height:44px;padding:8px 12px;border-radius:14px;background:var(--soft);text-align:left;font-weight:500}
+.exe{display:inline-flex;align-items:center;gap:6px;font-weight:800;color:var(--main);font-size:16px}.exv{font-size:14px;color:var(--ink)}.exr{font-size:12.5px;color:var(--mute)}.exr b{color:var(--acc)}
+.chip .vm{font-weight:500;color:var(--mute);margin-left:4px}
 .modal{position:fixed;inset:0;background:rgba(10,12,30,.55);display:grid;place-items:center;z-index:50;padding:16px}
 .mbox{background:var(--card);color:var(--ink);border-radius:22px;padding:24px;max-width:440px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.3)}
 .mbox h2{font-size:28px}.mbox input{width:100%;margin-top:6px;font-size:18px;min-height:52px}
@@ -427,6 +431,35 @@ const CONTRAST = {'ɪ':['sit','seat','iː'],'iː':['seat','sit','ɪ'],'e':['bed'
 'eɪ':['late','let','e'],'aɪ':['night','not','ɒ'],'əʊ':['coat','caught','ɔː'],'aʊ':['now','no','əʊ'],'ɪə':['here','he','iː'],'eə':['hair','her','ɜː'],
 'p':['pea','bee','b'],'b':['bee','pea','p'],'t':['ten','den','d'],'d':['den','ten','t'],'k':['coat','goat','g'],'g':['goat','coat','k'],'f':['fan','van','v'],'v':['van','fan','f'],'θ':['think','sink','s'],'ð':['they','day','d'],'s':['sip','zip','z'],'z':['zip','sip','s'],
 'ʃ':['she','see','s'],'ʒ':['vision','fission','ʃ'],'tʃ':['chair','share','ʃ'],'dʒ':['joke','choke','tʃ'],'n':['sin','sing','ŋ'],'ŋ':['sing','sin','n'],'l':['light','right','r'],'r':['right','light','l'],'w':['wet','vet','v'],'j':['yes','less','l'],'m':['map','nap','n']};
+// nghĩa tiếng Việt của từ ví dụ trong bảng âm (cột thứ 2 không dùng)
+const VNW = {
+'sit':['ngồi','xít'],'big':['to, lớn','bích'],'fish':['con cá','phít-sh'],'bed':['cái giường','bét'],'pen':['cái bút','pen'],'red':['màu đỏ','rét'],
+'cat':['con mèo','khét/khát'],'bag':['cái túi','béc/bác'],'man':['người đàn ông','men/man'],'cup':['cái cốc','cắp'],'bus':['xe buýt','bớt-s'],'sun':['mặt trời','xăn'],
+'hot':['nóng','hót'],'dog':['con chó','đóc'],'box':['cái hộp','bóc-x'],'book':['quyển sách','búc'],'good':['tốt','gút'],'put':['đặt, để','pút'],
+'see':['nhìn thấy','xiii'],'tea':['trà','thiii'],'green':['màu xanh lá','grin'],'car':['ô tô','khaa'],'father':['bố','pha-đờ'],'start':['bắt đầu','xta-t'],
+'door':['cửa','đoo'],'four':['số 4','phoo'],'talk':['nói chuyện','thook'],'food':['đồ ăn','phuud'],'blue':['màu xanh dương','bluu'],'school':['trường học','xkuul'],
+'bird':['con chim','bơơd'],'work':['làm việc','uơơk'],'learn':['học','lơơn'],'about':['về (cái gì)','ơ-bao-t'],'teacher':['giáo viên','thi-chơ'],'banana':['quả chuối','bơ-na-nơ'],
+'day':['ngày','đây'],'name':['tên','nêm'],'rain':['mưa','rên'],'my':['của tôi','mai'],'time':['thời gian','thai-m'],'fine':['khỏe, ổn','phai-n'],
+'boy':['cậu bé','boi'],'toy':['đồ chơi','thoi'],'coin':['đồng xu','khoi-n'],'now':['bây giờ','nao'],'house':['ngôi nhà','hao-x'],'mouth':['cái miệng','mao-th'],
+'go':['đi','gâu'],'home':['nhà','hâum'],'phone':['điện thoại','phâun'],'here':['ở đây','hia'],'near':['gần','nia'],'idea':['ý tưởng','ai-đia'],
+'hair':['tóc','he-ơ'],'chair':['cái ghế','che-ơ'],'where':['ở đâu','que-ơ'],'tour':['chuyến tham quan','thua'],'sure':['chắc chắn','sua'],'pure':['tinh khiết','piua'],
+'map':['bản đồ','mép/máp'],'cap':['mũ lưỡi trai','khép/kháp'],'job':['công việc','giób'],'cab':['xe taxi','khéb'],'ten':['số 10','then'],'bad':['tệ, xấu','béd/bád'],
+'key':['chìa khóa','khii'],'back':['phía sau','bék/bák'],'fan':['cái quạt','phen/phan'],'coffee':['cà phê','kho-phi'],'van':['xe tải nhỏ','ven (môi cắn nhẹ)'],'very':['rất','ve-ri'],
+'love':['yêu','lắv'],'think':['nghĩ','thinh-k (lưỡi giữa răng)'],'three':['số 3','thri (lưỡi giữa răng)'],'thank':['cảm ơn','thenh-k (lưỡi giữa răng)'],'this':['cái này','đít (lưỡi giữa răng)'],'mother':['mẹ','mă-đờ'],
+'they':['họ','đây (lưỡi giữa răng)'],'sip':['nhấp một ngụm','xíp'],'zip':['khóa kéo','dzíp'],'zoo':['sở thú','dzuu'],'easy':['dễ','i-dzi'],'ship':['con tàu','síp (chu môi)'],
+'she':['cô ấy','si (chu môi)'],'wash':['rửa','quosh'],'vision':['tầm nhìn','vi-giơn'],'usually':['thường thường','du-giu-ơ-li'],'measure':['đo','me-giơ'],'watch':['đồng hồ đeo tay','quoch'],
+'June':['tháng Sáu','giuun'],'page':['trang sách','pêch'],'hello':['xin chào','hơ-lâu'],'happy':['vui vẻ','hé-pi'],'come':['đến','khăm'],'nap':['ngủ trưa','nép'],
+'nine':['số 9','nai-n'],'sing':['hát','xinh'],'long':['dài','loong'],'thinking':['đang nghĩ','thinh-kinh'],'light':['ánh sáng, đèn','lai-t'],'ball':['quả bóng','bool'],
+'right':['đúng, bên phải','rai-t'],'wet':['ướt','uét'],'water':['nước','quo-tơ'],'window':['cửa sổ','uyn-đâu'],'yes':['vâng, có','dét'],'you':['bạn','diu'],
+'year':['năm','dia'],'TEAcher':['giáo viên','THI-chơ'],'comPUter':['máy tính','khơm-PIU-tơ'],'deSIGN':['thiết kế','đi-DZAI-n'],'deSIGNer':['nhà thiết kế','đi-DZAI-nơ'],
+'PHOtograph':['bức ảnh','PHÂU-thơ-grép'],'phoTOgraphy':['nhiếp ảnh','phơ-THO-grơ-phi'],'an apple':['một quả táo','ơ-ne-pồ'],'turn off':['tắt','thơ-nóp'],'pick it up':['nhặt nó lên','pi-ki-tắp'],'look at it':['nhìn nó','lu-ke-tít'],
+'seat':['chỗ ngồi','xiiit'],'hut':['túp lều','hắt'],'full':['đầy, no','phul'],'fool':['kẻ ngốc','phuul'],'short':['ngắn','soot'],'shot':['phát bắn','sót'],
+'cart':['xe đẩy','khaat'],'cut':['cắt','khắt'],'a boat':['một con thuyền','ơ bâut'],'late':['muộn','lêt'],'let':['để cho','lét'],'night':['ban đêm','nai-t'],
+'not':['không','nót'],'coat':['áo khoác','khâut'],'caught':['bắt được','khoot'],'no':['không','nâu'],'he':['anh ấy','hi'],'her':['cô ấy (của cô ấy)','hơơ'],
+'pea':['hạt đậu','phi'],'bee':['con ong','bi'],'den':['hang thú','đen'],'goat':['con dê','gâut'],'sink':['bồn rửa','xinh-k'],'fission':['sự phân hạch','phi-sơn'],
+'share':['chia sẻ','se-ơ'],'joke':['trò đùa','giâuk'],'choke':['nghẹn','châuk'],'sin':['tội lỗi','xin'],'vet':['bác sĩ thú y','vét'],'less':['ít hơn','lét-s'],
+};
+const vnSmall = x => VNW[x] ? ` <small class="vm">${esc(VNW[x][0])}</small>` : '';
 const spk1 = () => '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true" style="margin-right:4px"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>';
 function pronHTML(w){
   let h = `<h3>Phát âm: ${esc(w.p)}</h3>`;
@@ -439,8 +472,8 @@ function pronHTML(w){
     h += SOUNDS[w.n].map(([s,ex,vn,tip]) => { const xs = ex.split(', '); return `<div class="sr"><button class="sym" data-snd="${esc(s)}" data-fb="${esc(xs[0])}" aria-label="Nghe âm ${esc(s)}"><span class="symt">${w.n===8?'Nghe':'Nghe âm'}</span>${w.n===8?esc(s):'/'+esc(s)+'/'}<span class="symp">${spk1()}</span></button><div>
       <div class="vn">Đọc gần giống: <b>${esc(vn)}</b></div>
       <div class="tiprow"><span class="note">${esc(tip)}</span><button class="chip good" data-say="${esc(xs[0]+'. '+xs[0]+'. '+xs.join(', '))}" data-rate="0.6" aria-label="Nghe đọc đúng">${spk1()}Nghe đọc đúng</button></div>
-      ${CONTRAST[s] ? `<div class="tiprow"><span class="note">Đừng nhầm với /${esc(CONTRAST[s][2])}/:</span><button class="chip" data-say="${esc(CONTRAST[s][0])}" data-rate="0.6">${spk1()}${esc(CONTRAST[s][0])} <small>/${esc(s)}/</small></button><button class="chip warnc" data-say="${esc(CONTRAST[s][1])}" data-rate="0.6">${spk1()}${esc(CONTRAST[s][1])} <small>/${esc(CONTRAST[s][2])}/</small></button></div>` : ''}
-      <div class="row" style="gap:6px;margin-top:6px"><span class="note">Nghe ví dụ:</span>${xs.map(x=>`<button class="chip" data-say="${esc(x)}">${spk1()}${esc(x)}</button>`).join('')}</div></div></div>`; }).join('');
+      ${CONTRAST[s] ? `<div class="tiprow"><span class="note">Đừng nhầm với /${esc(CONTRAST[s][2])}/:</span><button class="chip" data-say="${esc(CONTRAST[s][0])}" data-rate="0.6">${spk1()}${esc(CONTRAST[s][0])} <small>/${esc(s)}/</small>${vnSmall(CONTRAST[s][0])}</button><button class="chip warnc" data-say="${esc(CONTRAST[s][1])}" data-rate="0.6">${spk1()}${esc(CONTRAST[s][1])} <small>/${esc(CONTRAST[s][2])}/</small>${vnSmall(CONTRAST[s][1])}</button></div>` : ''}
+      <div class="exrow"><span class="note">Nghe ví dụ:</span>${xs.map(x=>`<button class="exw" data-say="${esc(x)}"><span class="exe">${spk1()}${esc(x)}</span>${VNW[x] ? `<span class="exv">${esc(VNW[x][0])}</span>` : ''}</button>`).join('')}</div></div></div>`; }).join('');
     h += `<p class="note">Lưu ý: máy không đọc riêng được một âm, nên hãy nghe âm đó trong từ ví dụ.</p>`;
   }
   if (PHRASES[w.n]) {
