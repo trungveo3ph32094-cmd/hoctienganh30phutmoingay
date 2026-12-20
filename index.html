@@ -200,6 +200,16 @@ nav .ni,nav .ls{display:none}
 .inapp a,.inapp button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:12px;background:#14162b;color:#fff;font-weight:700;text-decoration:none;border:0;font-size:15px}
 .inapp button.ia-x{background:transparent;color:#14162b;text-decoration:underline;padding:0 8px}
 .nmerr{color:#c2410c;font-weight:600;font-size:15px;margin:6px 0 0;min-height:0}.nmerr:empty{display:none}
+.abox{max-height:calc(100dvh - 32px);overflow:auto}
+.abox label{display:block;font-weight:700;margin-top:12px}.abox input{width:100%;margin-top:6px;font-size:17px;min-height:50px}
+.atabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--soft);padding:4px;border-radius:14px;margin-bottom:14px}
+.atab{min-height:44px;background:transparent;font-weight:700;color:var(--mute)}.atab.on{background:var(--card);color:var(--main);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.fhint{font-size:13px;color:var(--mute);margin:4px 0 0}.warnh{color:#c2410c;font-weight:600}
+.pw{position:relative}.pw input{padding-right:52px}.eye{position:absolute;right:4px;top:9px;width:44px;min-height:44px;padding:0;background:transparent;color:var(--mute)}
+.abtn{width:100%;justify-content:center;font-size:18px;min-height:52px;margin-top:14px;border:0}
+.abtn:disabled{opacity:.6}
+.linkb{background:none;min-height:40px;color:var(--main);text-decoration:underline;font-weight:600}
+.aok{background:var(--okSoft);border-radius:12px;padding:12px;margin-top:10px}.pwshow{font-size:20px;letter-spacing:.5px}
 .modal{position:fixed;inset:0;background:rgba(10,12,30,.55);display:grid;place-items:center;z-index:50;padding:16px}
 .mbox{background:var(--card);color:var(--ink);border-radius:22px;padding:24px;max-width:440px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.3)}
 .mbox h2{font-size:28px}.mbox input{width:100%;margin-top:6px;font-size:18px;min-height:52px}
@@ -456,7 +466,7 @@ function saveLocal(){ if (MODE === 'guest' && !ME) return; LS_.set(keyOf(), S); 
 const profiles = () => LS_.get('eng30-profiles') || [];
 function useProfile(name){ ME = name; LS_.set('eng30-me', name); const ps = profiles(); if (!ps.includes(name)) LS_.set('eng30-profiles', [...ps, name]); quiz = null; flash = null; DR = { key: null }; loadLocal(); updateWho(); render(); }
 function updateWho(){ const e = $('who'); if (!e) return;
-  e.innerHTML = MODE === 'owner' ? 'Tiến độ của bạn, đồng bộ theo tài khoản' : ME ? `Người học: <b>${esc(ME)}</b> <button class="whob" data-who="1">Đổi người</button>` : ''; }
+  e.innerHTML = MODE === 'owner' ? 'Tiến độ của bạn, đồng bộ theo tài khoản' : ME ? (ACCT_ON ? `<b>${esc(ME)}</b> <button class="whob" data-logout="1">Đăng xuất</button>` : `Người học: <b>${esc(ME)}</b> <button class="whob" data-who="1">Đổi người</button>`) : ''; }
 function askName(){
   const ps = profiles();
   const m = document.createElement('div'); m.className = 'modal'; m.id = 'modal';
@@ -541,15 +551,15 @@ function stats(){
 // ---------- persistence ----------
 async function writeDay(i, rec){
   S.days['d'+i] = rec; saveLocal(); render();
-  if (STANDALONE && MODE==='guest' && ME) sendBg(reportURL());
+  if (ACCT_ON) syncUp(); else if (STANDALONE && MODE==='guest' && ME) sendBg(reportURL());
   if (MODE==='owner' && db) try { await db.doc('days/d'+i).set(rec); } catch(e){ setSync('Chưa lưu được lên máy chủ, đã lưu trên máy này'); }
 }
 async function writeKnown(wn, ids){
-  S.known['w'+wn] = ids; saveLocal(); render();
+  S.known['w'+wn] = ids; saveLocal(); render(); if (ACCT_ON) syncUp();
   if (MODE==='owner' && db) try { await db.doc('known/w'+wn).set({ ids }); } catch(e){ setSync('Chưa lưu được lên máy chủ, đã lưu trên máy này'); }
 }
 async function writeSettings(){
-  saveLocal(); render();
+  saveLocal(); render(); if (ACCT_ON) syncUp();
   if (MODE==='owner' && db) try { await db.doc('settings/main').set({ ...S.settings }); } catch(e){ setSync('Chưa lưu được cài đặt lên máy chủ'); }
 }
 function setSync(t){ const e=$('sync'); if(e) e.textContent=t; }
@@ -708,7 +718,7 @@ function lessonCard(i){
     <div class="row" style="justify-content:space-between"><b>Buổi học 30 phút gồm ${plan.length} phần</b><span class="note">Đã xong ${nDone}/${plan.length}</span></div>
     ${bar}
     ${secs}
-    ${MODE==='guest' && SCRIPT_URL && !rec.done ? `<a class="done-btn" data-done="${i}" href="${esc(SCRIPT_URL)}" target="_blank" rel="noopener">Tôi đã học xong buổi này</a>` : `<button class="done-btn ${rec.done?'is':''}" data-done="${i}">${rec.done?'Đã hoàn thành buổi này ✓ (bấm để bỏ tích)':'Tôi đã học xong buổi này'}</button>`}
+    ${MODE==='guest' && SCRIPT_URL && !ACCT_ON && !rec.done ? `<a class="done-btn" data-done="${i}" href="${esc(SCRIPT_URL)}" target="_blank" rel="noopener">Tôi đã học xong buổi này</a>` : `<button class="done-btn ${rec.done?'is':''}" data-done="${i}">${rec.done?'Đã hoàn thành buổi này ✓ (bấm để bỏ tích)':'Tôi đã học xong buổi này'}</button>`}
     ${rec.done && SCRIPT_URL ? `<p style="margin-top:10px">${reportBtn('Gửi tiến độ cho tác giả')}</p>` : ''}
     ${rec.done && i < TOTAL-1 ? `<button class="next-btn" data-go="${i+1}">Học tiếp buổi ${i+2}: ${esc(TYPE[(i+1)%7])} ›</button>` : ''}</div>`;
 }
@@ -910,12 +920,133 @@ document.addEventListener('click', e => {
   });
 })();
 
+// ===================== TÀI KHOẢN (bản web ngoài claude.ai) =====================
+// Đăng ký: số điện thoại + tên đăng nhập + mật khẩu. Đăng ký xong là vào học luôn.
+// Tiến độ lưu trên máy và đồng bộ lên Google Sheet, đăng nhập máy khác vẫn học tiếp.
+const ACCT_ON = STANDALONE && !!SCRIPT_URL;
+let ACCT = LS_.get('eng30-acct');           // { user, token }
+let acctTab = 'reg', saveTimer = null;
+async function api(body){
+  const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 15000);
+  try {
+    const r = await fetch(SCRIPT_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body), signal: ctl.signal });
+    return await r.json();
+  } finally { clearTimeout(tm); }
+}
+function packData(){
+  const days = {};
+  for (const [k, v] of Object.entries(S.days)) { if (!v) continue; const st = (v.steps||[]).map(x => x ? 1 : 0).join(''); if (!v.done && !st.includes('1')) continue; days[k.slice(1)] = [v.done ? 1 : 0, st, v.at || '']; }
+  return { v: 1, days, known: S.known, settings: S.settings };
+}
+function unpackData(d){
+  const out = { days: {}, known: {}, settings: {} }; if (!d) return out;
+  for (const [i, a] of Object.entries(d.days || {})) out.days['d'+i] = { done: !!a[0], steps: String(a[1]||'').split('').map(c => c === '1'), at: a[2] || null };
+  out.known = d.known || {}; out.settings = d.settings || {}; return out;
+}
+function sumData(){ const st = stats(); return { start: fmt(startD()), done: st.done, streak: st.streak, best: st.best, owed: st.owed, week: st.t>=0 ? Math.min(52, Math.floor(st.t/7)+1) : 1 }; }
+function mergeIn(d){   // gộp tiến độ trên máy với tiến độ trên Sheet, giữ phần đã học nhiều hơn
+  const r = unpackData(d);
+  for (const [k, v] of Object.entries(r.days)) { const l = S.days[k]; const lc = l ? (l.done ? 99 : (l.steps||[]).filter(Boolean).length) : -1, rc = v.done ? 99 : v.steps.filter(Boolean).length; if (rc >= lc) S.days[k] = v; }
+  for (const [k, ids] of Object.entries(r.known)) S.known[k] = [...new Set([...(S.known[k]||[]), ...(ids||[])])].sort((a,b)=>a-b);
+  if (r.settings && r.settings.start) Object.assign(S.settings, r.settings);
+}
+function syncUp(){
+  if (!ACCT_ON || !ACCT) return;
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(async () => {
+    try { const j = await api({ action: 'save', user: ACCT.user, token: ACCT.token, data: packData(), sum: sumData() });
+      if (j && j.ok) setSync('· đã lưu lên tài khoản'); else if (j && j.err === 'token') setSync('· hãy đăng nhập lại để lưu'); }
+    catch(e){ setSync('· chưa lưu được lên tài khoản, đã lưu trên máy'); }
+  }, 1200);
+}
+function enterAccount(user, token, data){
+  ACCT = { user, token }; LS_.set('eng30-acct', ACCT); LS_.set('eng30-me', user);
+  ME = user; quiz = null; flash = null; DR = { key: null };
+  loadLocal(); if (data) mergeIn(data); saveLocal();
+  closeName(); updateWho(); render(); syncUp();
+}
+function logout(){ ACCT = null; try { localStorage.removeItem('eng30-acct'); localStorage.removeItem('eng30-me'); } catch(e){} ME = null; resetS(); updateWho(); render(); askAccount('login'); }
+const EYE = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>`;
+function askAccount(tab){
+  acctTab = tab || acctTab; closeName();
+  const m = document.createElement('div'); m.className = 'modal'; m.id = 'modal';
+  const T = (k, l) => `<button type="button" class="atab ${acctTab===k?'on':''}" data-atab="${k}">${l}</button>`;
+  const pw = (id, ph) => `<div class="pw"><input id="${id}" type="password" autocomplete="${acctTab==='reg'?'new-password':'current-password'}" maxlength="40" placeholder="${ph}"><button type="button" class="eye" data-eye="${id}" aria-label="Hiện mật khẩu">${EYE}</button></div>`;
+  let body = '';
+  if (acctTab === 'reg') body = `<h2>Tạo tài khoản học</h2><p class="note">Miễn phí. Đăng ký xong là vào học luôn, máy nào đăng nhập cũng học tiếp được.</p>
+    <label for="aphone">Số điện thoại</label><input id="aphone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="15" placeholder="Ví dụ: 0912345678">
+    <p class="fhint">Dùng để xem lại mật khẩu khi bạn quên.</p>
+    <label for="auser">Tên đăng nhập</label><input id="auser" autocomplete="username" maxlength="40" placeholder="Ví dụ: Lan Nguyễn">
+    <p class="fhint">Tên này hiện trên trang và trong danh sách lớp. Không trùng với người khác.</p>
+    <label for="apass">Mật khẩu</label>${pw('apass','Ít nhất 4 ký tự')}
+    <p class="fhint warnh">Đừng dùng mật khẩu Facebook, Zalo hay ngân hàng.</p>
+    <p id="aerr" class="nmerr" role="alert"></p>
+    <button type="submit" class="cta abtn" style="--c:var(--main)">Đăng ký và vào học</button>`;
+  else if (acctTab === 'login') body = `<h2>Đăng nhập</h2>
+    <label for="auser">Tên đăng nhập</label><input id="auser" autocomplete="username" maxlength="40" value="${esc((ACCT&&ACCT.user)||LS_.get('eng30-lastuser')||'')}">
+    <label for="apass">Mật khẩu</label>${pw('apass','')}
+    <p id="aerr" class="nmerr" role="alert"></p>
+    <button type="submit" class="cta abtn" style="--c:var(--main)">Đăng nhập</button>
+    <p class="note" style="text-align:center;margin-top:10px"><button type="button" class="linkb" data-atab="forgot">Quên mật khẩu?</button></p>`;
+  else body = `<h2>Quên mật khẩu</h2><p class="note">Nhập tên đăng nhập và số điện thoại lúc đăng ký để xem lại mật khẩu.</p>
+    <label for="auser">Tên đăng nhập</label><input id="auser" autocomplete="username" maxlength="40" value="${esc(LS_.get('eng30-lastuser')||'')}">
+    <label for="aphone">Số điện thoại</label><input id="aphone" type="tel" inputmode="numeric" maxlength="15">
+    <p id="aerr" class="nmerr" role="alert"></p><div id="aok"></div>
+    <button type="submit" class="cta abtn" style="--c:var(--main)">Xem mật khẩu</button>`;
+  m.innerHTML = `<form class="mbox abox" id="acctform" novalidate><div class="atabs">${T('reg','Đăng ký')}${T('login','Đăng nhập')}</div>${body}</form>`;
+  document.body.appendChild(m);
+  setTimeout(() => { const i = $(acctTab==='reg' ? 'aphone' : ($('auser') && $('auser').value ? 'apass' : 'auser')) || $('auser'); if (i) i.focus(); }, 50);
+}
+const ERR = { taken: 'Tên đăng nhập này đã có người dùng. Hãy thêm họ hoặc một con số, ví dụ "Lan Nguyễn" hoặc "Lan 2".', pass: 'Mật khẩu cần ít nhất 4 ký tự.', phone: 'Số điện thoại chưa đúng. Hãy nhập 10 số, ví dụ 0912345678.', user: 'Hãy nhập tên đăng nhập.', nouser: 'Không tìm thấy tên đăng nhập này. Kiểm tra lại, hoặc bấm Đăng ký.', wrong: 'Mật khẩu chưa đúng. Thử lại, hoặc bấm "Quên mật khẩu?".', phonewrong: 'Số điện thoại không khớp với tài khoản này.', net: 'Chưa kết nối được máy chủ. Kiểm tra mạng rồi thử lại.' };
+async function submitAccount(){
+  const err = $('aerr'), btn = document.querySelector('.abtn'), say = k => { err.textContent = ERR[k] || ERR.net; };
+  err.textContent = '';
+  const user = normName(($('auser')||{}).value), pass = ($('apass')||{}).value || '', phone = String(($('aphone')||{}).value || '').replace(/\D/g,'');
+  if (!user) return say('user');
+  if (acctTab === 'reg') { if (phone.length < 9 || phone.length > 11) return say('phone'); if (pass.length < 4) return say('pass'); }
+  if (acctTab === 'login' && !pass) return say('wrong');
+  if (acctTab === 'forgot' && !phone) return say('phonewrong');
+  const old = btn.textContent; btn.textContent = 'Đang xử lý…'; btn.disabled = true;
+  try {
+    LS_.set('eng30-lastuser', user);
+    if (acctTab === 'reg') {
+      // tiến độ đã học trên máy này với cùng tên (nếu có) được mang theo vào tài khoản
+      ME = user; loadLocal();
+      const j = await api({ action: 'register', user, pass, phone, data: packData(), sum: sumData() });
+      if (!j.ok) return say(j.err);
+      enterAccount(j.user, j.token, null);
+    } else if (acctTab === 'login') {
+      const j = await api({ action: 'login', user, pass });
+      if (!j.ok) return say(j.err);
+      enterAccount(j.user, j.token, j.data);
+    } else {
+      const j = await api({ action: 'forgot', user, phone });
+      if (!j.ok) return say(j.err);
+      $('aok').innerHTML = `<div class="aok">Mật khẩu của <b>${esc(j.user)}</b> là: <b class="pwshow">${esc(j.pass)}</b><br><button type="button" class="cta" style="--c:var(--ok);margin-top:8px" data-atab="login">Đăng nhập ngay</button></div>`;
+    }
+  } catch(e){ say('net'); }
+  finally { if (btn.isConnected) { btn.textContent = old; btn.disabled = false; } }
+}
+document.addEventListener('submit', e => { if (e.target.id === 'acctform') { e.preventDefault(); submitAccount(); } });
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-atab],[data-eye],[data-logout]'); if (!b) return;
+  if (b.dataset.atab) { e.preventDefault(); const u = $('auser') ? $('auser').value : ''; askAccount(b.dataset.atab); if (u && $('auser') && !$('auser').value) $('auser').value = u; return; }
+  if (b.dataset.eye) { const i = $(b.dataset.eye); if (i) i.type = i.type === 'password' ? 'text' : 'password'; return; }
+  if (b.dataset.logout) { logout(); return; }
+});
+
 route();
 
 // ---------- connect: owner (db) or guest (per-name, this browser) ----------
 function becomeGuest(){
   if (MODE !== 'pending') return; MODE = 'guest'; db = null;
   setSync('');
+  if (ACCT_ON) {
+    if (ACCT && ACCT.user) { ME = ACCT.user; loadLocal(); updateWho(); render();
+      api({ action: 'load', user: ACCT.user, token: ACCT.token }).then(j => { if (j && j.ok) { mergeIn(j.data); saveLocal(); render(); syncUp(); } else if (j && (j.err === 'token' || j.err === 'nouser')) { setSync('· hãy đăng nhập lại'); askAccount('login'); } }).catch(()=>{});
+    } else { render(); askAccount('reg'); }
+    return;
+  }
   const me = LS_.get('eng30-me');
   if (me) useProfile(me); else { render(); askName(); }
 }

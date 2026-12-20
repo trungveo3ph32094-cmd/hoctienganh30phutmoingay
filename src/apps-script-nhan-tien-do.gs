@@ -1,9 +1,12 @@
 // Học tiếng Anh 30 phút · Nhận tên và tiến độ người học
-// Bản 3: chặn trùng tên. Mỗi máy có một mã riêng (cột Mã máy); tên đã có người dùng thì người đến sau không đặt được.
+// Bản 4: tài khoản (số điện thoại + tên đăng nhập + mật khẩu). Tiến độ lưu trên Sheet, đăng nhập máy nào cũng học tiếp được.
+// Tab "Tài khoản" chứa mật khẩu và số điện thoại: chỉ chủ Sheet xem được, đừng chia sẻ tab/Sheet này.
 // Cập nhật: dán toàn bộ, bấm Lưu, chạy hàm "caiDat" một lần, rồi Triển khai > Quản lý triển khai > sửa (bút chì) > Phiên bản: Phiên bản mới > Triển khai.
 
 var TAB = 'Người học';
-var HEAD = ['Tên người học', 'Ngày bắt đầu', 'Buổi đã học', 'Hoàn thành lộ trình', 'Chuỗi ngày học', 'Kỷ lục chuỗi', 'Đang chậm (buổi)', 'Tuần hiện tại', 'Cập nhật lần cuối', 'Mã máy'];
+var ACC = 'Tài khoản';
+var ACC_HEAD = ['Tên đăng nhập', 'Mật khẩu', 'Số điện thoại', 'Mã phiên', 'Ngày tạo', 'Tiến độ (dữ liệu)'];
+var HEAD = ['Tên người học', 'Ngày bắt đầu', 'Buổi đã học', 'Hoàn thành lộ trình', 'Chuỗi ngày học', 'Kỷ lục chuỗi', 'Đang chậm (buổi)', 'Tuần hiện tại', 'Cập nhật lần cuối', 'Tài khoản'];
 
 function caiDat() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
@@ -13,6 +16,15 @@ function caiDat() {
     if (s.getName() !== TAB && s.getLastRow() === 0 && ss.getSheets().length > 1) ss.deleteSheet(s);
   });
   dinhDang_(sh);
+  var a = layAcc_(ss);
+  a.getRange(1, 1, 1, ACC_HEAD.length).setBackground('#14162b').setFontColor('#ffffff').setFontWeight('bold');
+  a.setFrozenRows(1); a.setColumnWidths(1, 5, 140); a.setColumnWidth(6, 200);
+}
+
+function layAcc_(ss) {
+  var a = ss.getSheetByName(ACC);
+  if (!a) { a = ss.insertSheet(ACC); a.getRange(1, 1, 1, ACC_HEAD.length).setValues([ACC_HEAD]); }
+  return a;
 }
 
 function layTab_(ss) {
@@ -77,6 +89,66 @@ function doGet(e) {
     var row = [safe, String(p.start || ''), done, done / 364, Number(p.streak) || 0, Number(p.best) || 0, Number(p.owed) || 0, Number(p.week) || 1, new Date(), id];
     if (i >= 0) sh.getRange(i + 2, 1, 1, row.length).setValues([row]); else sh.appendRow(row);
     return out_('Đã lưu tiến độ của ' + name + '. Bạn có thể đóng tab này và quay lại học.');
+  } finally { lock.releaseLock(); }
+}
+
+// ===== Tài khoản: trang gửi POST (text/plain, JSON) =====
+function so_(x) { return String(x || '').replace(/\D/g, '').replace(/^84/, '0'); }
+function tk_(x) { return String(x || '').normalize('NFC').trim().replace(/\s+/g, ' ').slice(0, 40); }
+function timTk_(a, user) {
+  var last = a.getLastRow(); if (last < 2) return null;
+  var v = a.getRange(2, 1, last - 1, 6).getValues(), k = khoa_(user);
+  for (var r = 0; r < v.length; r++) if (khoa_(v[r][0]) === k) return { row: r + 2, v: v[r] };
+  return null;
+}
+function maPhien_() { return Utilities.getUuid().replace(/-/g, ''); }
+function capNhatNguoiHoc_(ss, name, sum) {
+  var sh = ss.getSheetByName(TAB); if (!sh) { sh = layTab_(ss); dinhDang_(sh); }
+  sum = sum || {};
+  var done = Number(sum.done) || 0, safe = /^[=+\-@]/.test(name) ? "'" + name : name;
+  var row = [safe, String(sum.start || ''), done, done / 364, Number(sum.streak) || 0, Number(sum.best) || 0, Number(sum.owed) || 0, Number(sum.week) || 1, new Date(), 'Có'];
+  var last = sh.getLastRow(), data = last > 1 ? sh.getRange(2, 1, last - 1, 1).getValues() : [], k = khoa_(name), i = -1;
+  for (var r = 0; r < data.length; r++) if (khoa_(data[r][0]) === k) { i = r; break; }
+  if (i >= 0) sh.getRange(i + 2, 1, 1, row.length).setValues([row]); else sh.appendRow(row);
+}
+
+function doPost(e) {
+  var b = {}; try { b = JSON.parse(e.postData.contents); } catch (err) { return json_({ ok: false, err: 'bad' }); }
+  var lock = LockService.getScriptLock(); lock.waitLock(10000);
+  try {
+    var ss = SpreadsheetApp.getActiveSpreadsheet(), a = layAcc_(ss);
+    var user = tk_(b.user), f = user ? timTk_(a, user) : null;
+    if (!user) return json_({ ok: false, err: 'user' });
+    if (b.action === 'register') {
+      var pass = String(b.pass || ''), phone = so_(b.phone);
+      if (pass.length < 4) return json_({ ok: false, err: 'pass' });
+      if (phone.length < 9 || phone.length > 11) return json_({ ok: false, err: 'phone' });
+      if (f) return json_({ ok: false, err: 'taken' });
+      // tên đã có trong danh sách lớp nhưng chưa có tài khoản (người học cũ): cho tạo tài khoản để giữ tên
+      var token = maPhien_();
+      a.appendRow([user, pass, "'" + phone, token, new Date(), b.data ? JSON.stringify(b.data) : '']);
+      if (b.sum) capNhatNguoiHoc_(ss, user, b.sum);
+      return json_({ ok: true, user: user, token: token, data: b.data || null });
+    }
+    if (!f) return json_({ ok: false, err: 'nouser' });
+    if (b.action === 'login') {
+      if (String(b.pass || '') !== String(f.v[1])) return json_({ ok: false, err: 'wrong' });
+      var t = String(f.v[3] || ''); if (!t) { t = maPhien_(); a.getRange(f.row, 4).setValue(t); }
+      var d = null; try { d = f.v[5] ? JSON.parse(f.v[5]) : null; } catch (err) {}
+      return json_({ ok: true, user: String(f.v[0]), token: t, data: d });
+    }
+    if (b.action === 'forgot') {
+      if (so_(b.phone) && so_(b.phone) === so_(f.v[2])) return json_({ ok: true, user: String(f.v[0]), pass: String(f.v[1]) });
+      return json_({ ok: false, err: 'phonewrong' });
+    }
+    if (String(b.token || '') !== String(f.v[3])) return json_({ ok: false, err: 'token' });
+    if (b.action === 'save') {
+      a.getRange(f.row, 6).setValue(JSON.stringify(b.data || {}));
+      capNhatNguoiHoc_(ss, String(f.v[0]), b.sum);
+      return json_({ ok: true });
+    }
+    if (b.action === 'load') { var d2 = null; try { d2 = f.v[5] ? JSON.parse(f.v[5]) : null; } catch (err) {} return json_({ ok: true, data: d2 }); }
+    return json_({ ok: false, err: 'action' });
   } finally { lock.releaseLock(); }
 }
 
