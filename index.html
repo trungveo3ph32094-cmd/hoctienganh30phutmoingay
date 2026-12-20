@@ -215,6 +215,13 @@ nav .ni,nav .ls{display:none}
 .exw{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-height:44px;padding:8px 12px;border-radius:14px;background:var(--soft);text-align:left;font-weight:500}
 .exe{display:inline-flex;align-items:center;gap:6px;font-weight:800;color:var(--main);font-size:16px}.exv{font-size:14px;color:var(--ink)}.exr{font-size:12.5px;color:var(--mute)}.exr b{color:var(--acc)}
 .chip .vm{font-weight:500;color:var(--mute);margin-left:4px}
+.pwords{list-style:none;margin:0 0 10px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.pwords li{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card);display:flex;flex-direction:column}
+.pw-img{padding:0;border-radius:0;min-height:0;background:#fff;display:block;width:100%}.pw-img img{display:block;width:100%;height:auto;aspect-ratio:1}
+.pw-t{display:flex;align-items:center;gap:8px;padding:8px 10px}.pw-t .en{font-weight:800}.pw-t .vi{font-size:14px;color:var(--mute)}
+.wthumb{width:52px;height:52px;border-radius:10px;flex:none;object-fit:cover;background:#fff}
+.fpic{width:140px;height:140px;border-radius:16px;margin-bottom:8px;background:#fff}
+@media(max-width:600px){.pwords{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.pw-t{padding:6px 8px;gap:6px}.pw-t .en{font-size:15px}.pw-t .vi{font-size:13px}.pw-t .spk{width:38px;min-height:38px}}
 .modal{position:fixed;inset:0;background:rgba(10,12,30,.55);display:grid;place-items:center;z-index:50;padding:16px}
 .mbox{background:var(--card);color:var(--ink);border-radius:22px;padding:24px;max-width:440px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.3)}
 .mbox h2{font-size:28px}.mbox input{width:100%;margin-top:6px;font-size:18px;min-height:52px}
@@ -692,6 +699,9 @@ function PLAN(d){
     [['quiz',10],['practice',5],['gram',5],['pron',5],['speak',5]]
   ][d];
 }
+// Hình minh họa từ vựng (thử nghiệm: tuần 1)
+const PIC_WORDS = new Set(['hello','hi','good morning','good afternoon','good evening','goodbye','see you later','name','my','your']);
+const picOf = en => PIC_WORDS.has(en) ? 'img/w1/' + en.replace(/\s+/g,'-') + '.webp' : null;
 function oldWords(L){
   const w = L.w, parts = split3(w.words);
   if (L.d === 0) return L.w.n > 1 ? W[L.w.n-2].words.slice(0, 12) : [];
@@ -702,7 +712,8 @@ function oldWords(L){
 function secBody(t, L, k){
   const w = L.w;
   const exs = xs => xs.map(([en,vi]) => `<div class="ex">${spk(en)}<div><div>${esc(en)}</div><div class="vi">${esc(vi||'')}</div></div></div>`).join('');
-  const wordList = ws => `<ul class="words">${ws.map(([en,vi]) => `<li>${spk(en)}<div><div class="en">${esc(en)}</div><div class="vi">${esc(vi)}</div></div></li>`).join('')}</ul>`;
+  const wordList = ws => { const pics = ws.filter(([en]) => picOf(en)), rest = ws.filter(([en]) => !picOf(en));
+    return (pics.length ? `<ul class="pwords">${pics.map(([en,vi]) => `<li><button class="pw-img" data-say="${esc(en)}" aria-label="Nghe ${esc(en)}"><img src="${picOf(en)}" alt="" loading="lazy" width="160" height="160"></button><div class="pw-t">${spk(en)}<div><div class="en">${esc(en)}</div><div class="vi">${esc(vi)}</div></div></div></li>`).join('')}</ul>` : '') + (rest.length ? `<ul class="words">${rest.map(([en,vi]) => `<li>${spk(en)}<div><div class="en">${esc(en)}</div><div class="vi">${esc(vi)}</div></div></li>`).join('')}</ul>` : ''); };
   switch (t) {
     case 'rev': {
       const ow = oldWords(L);
@@ -807,8 +818,8 @@ function viewWords(){
   const [fe, fv] = w.words[flash.k];
   return `<section class="hero"><div class="wrap"><div><h1>Từ vựng</h1><div class="sub">Lật thẻ để nhớ nghĩa, bấm loa để nghe, tích những từ đã thuộc.</div></div><div class="stats"><div class="stat"><b>${totalKnown}</b><span>từ đã thuộc</span></div><div class="stat"><b>${known.size}/${w.words.length}</b><span>tuần ${w.n}</span></div><div class="stat"><b>${W.reduce((a,x)=>a+x.words.length,0)}</b><span>tổng số từ</span></div></div></div></section>
   <main><div class="wrap"><div class="row" style="margin-bottom:16px"><label for="ws">Tuần</label><select id="ws">${W.map(x=>`<option value="${x.n}" ${x.n===w.n?'selected':''}>Tuần ${x.n}: ${esc(x.t)}</option>`).join('')}</select></div>
-  <div class="grid2"><div class="card"><h2>${esc(w.t)}</h2><ul class="words">${w.words.map(([en,vi],k)=>`<li>${spk(en)}<div style="flex:1"><div class="en">${esc(en)}</div><div class="vi">${esc(vi)}</div></div><input type="checkbox" aria-label="Đã thuộc ${esc(en)}" data-known="${w.n}:${k}" ${known.has(k)?'checked':''} style="width:22px;height:22px;min-height:0;accent-color:var(--ok)"></li>`).join('')}</ul></div>
-  <div class="card"><h2>Flashcard</h2><button class="flash" id="flash">${esc(fe)}${flash.show?`<small>${esc(fv)}</small>`:'<small>Bấm để xem nghĩa</small>'}</button>
+  <div class="grid2"><div class="card"><h2>${esc(w.t)}</h2><ul class="words">${w.words.map(([en,vi],k)=>`<li>${spk(en)}${picOf(en) ? `<img class="wthumb" src="${picOf(en)}" alt="" loading="lazy" width="52" height="52">` : ''}<div style="flex:1"><div class="en">${esc(en)}</div><div class="vi">${esc(vi)}</div></div><input type="checkbox" aria-label="Đã thuộc ${esc(en)}" data-known="${w.n}:${k}" ${known.has(k)?'checked':''} style="width:22px;height:22px;min-height:0;accent-color:var(--ok)"></li>`).join('')}</ul></div>
+  <div class="card"><h2>Flashcard</h2><button class="flash" id="flash">${picOf(fe) ? `<img class="fpic" src="${picOf(fe)}" alt="" width="140" height="140">` : ''}${esc(fe)}${flash.show?`<small>${esc(fv)}</small>`:'<small>Bấm để xem nghĩa</small>'}</button>
   <div class="row" style="margin-top:10px;justify-content:space-between"><button data-fl="-1">‹ Trước</button>${spk(fe)}<span class="note">${flash.k+1}/${w.words.length}</span><button data-fl="1">Sau ›</button></div></div></div></div></main>`;
 }
 
