@@ -194,6 +194,11 @@ nav .ni,nav .ls{display:none}
 .sndhint{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:45;max-width:520px;margin:0 auto;background:#14162b;color:#fff;border-radius:14px;padding:12px 44px 12px 14px;font-size:14px;line-height:1.45;box-shadow:0 10px 30px rgba(0,0,0,.3)}
 .sndhint button{position:absolute;top:6px;right:6px;width:36px;min-height:36px;padding:0;border-radius:50%;background:rgba(255,255,255,.15);color:#fff;font-size:18px}
 @media(min-width:601px){.sndhint{bottom:20px}}
+.inapp{background:#ffcf3f;color:#14162b;padding:12px 0;font-size:15px;line-height:1.45}
+.inapp .wrap{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.inapp b{font-size:16px}.inapp .ia-t{flex:1 1 260px}
+.inapp a,.inapp button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:12px;background:#14162b;color:#fff;font-weight:700;text-decoration:none;border:0;font-size:15px}
+.inapp button.ia-x{background:transparent;color:#14162b;text-decoration:underline;padding:0 8px}
 .modal{position:fixed;inset:0;background:rgba(10,12,30,.55);display:grid;place-items:center;z-index:50;padding:16px}
 .mbox{background:var(--card);color:var(--ink);border-radius:22px;padding:24px;max-width:440px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.3)}
 .mbox h2{font-size:28px}.mbox input{width:100%;margin-top:6px;font-size:18px;min-height:52px}
@@ -865,6 +870,27 @@ document.addEventListener('click', e => {
     if (b.dataset.dpgo) { const t = document.querySelector('.donate'); if (t) t.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
   });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') { const d = document.getElementById('dpop'); if (d) d.remove(); } });
+})();
+
+// Mở trong Zalo / Facebook / Messenger...: các app này chặn giọng đọc, nhắc mở bằng trình duyệt
+(function(){
+  const ua = navigator.userAgent || '';
+  const m = ua.match(/Zalo|FBAN|FBAV|FB_IAB|Messenger|Instagram|Line\/|musical_ly|BytedanceWebview|TikTok/i);
+  if (!m) return;
+  try { if (sessionStorage.getItem('eng30-inapp-x')) return; } catch(e){}
+  const app = /zalo/i.test(m[0]) ? 'Zalo' : /instagram/i.test(m[0]) ? 'Instagram' : /line/i.test(m[0]) ? 'Line' : /tiktok|musical|byte/i.test(m[0]) ? 'TikTok' : /messenger/i.test(m[0]) ? 'Messenger' : 'Facebook';
+  const ios = /iP(hone|ad|od)/.test(ua), android = /Android/i.test(ua);
+  const url = location.href.split('#')[0];
+  const how = ios ? 'Bấm dấu <b>⋯</b> (hoặc biểu tượng la bàn) ở góc trên, chọn <b>Mở bằng Safari / Mở bằng trình duyệt</b>.' : 'Bấm dấu <b>⋮</b> hoặc <b>⋯</b> ở góc trên, chọn <b>Mở bằng trình duyệt</b>.';
+  const chrome = android ? `<a href="intent://${url.replace(/^https?:\/\//,'')}#Intent;scheme=https;package=com.android.chrome;end">Mở bằng Chrome</a>` : '';
+  const d = document.createElement('div'); d.className = 'inapp'; d.setAttribute('role','alert');
+  d.innerHTML = `<div class="wrap"><div class="ia-t"><b>Bạn đang mở trong ${app}, nên có thể không nghe được âm thanh.</b><br>${how} Tiến độ học lưu theo trình duyệt, nên hãy học luôn ở trình duyệt đó.</div>${chrome}<button data-iacopy="1">Sao chép link</button><button class="ia-x" data-iax="1">Để sau</button></div>`;
+  document.body.prepend(d);
+  d.addEventListener('click', async e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.iax) { try { sessionStorage.setItem('eng30-inapp-x','1'); } catch(err){} d.remove(); return; }
+    if (b.dataset.iacopy) { try { await navigator.clipboard.writeText(url); b.textContent = 'Đã sao chép, dán vào Chrome/Safari'; } catch(err){ prompt('Sao chép link này rồi dán vào Chrome hoặc Safari:', url); } }
+  });
 })();
 
 route();
