@@ -204,6 +204,7 @@ nav .ni,nav .ls{display:none}
 .abox label{display:block;font-weight:700;margin-top:12px}.abox input{width:100%;margin-top:6px;font-size:17px;min-height:50px}
 .atabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--soft);padding:4px;border-radius:14px;margin-bottom:14px}
 .atab{min-height:44px;background:transparent;font-weight:700;color:var(--mute)}.atab.on{background:var(--card);color:var(--main);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.dob{display:grid;grid-template-columns:1fr 1.25fr 1.1fr;gap:6px;margin-top:6px}.dob select{width:100%;min-height:50px;font-size:16px;padding:0 6px}
 .fhint{font-size:13px;color:var(--mute);margin:4px 0 0}.warnh{color:#c2410c;font-weight:600}
 .pw{position:relative}.pw input{padding-right:52px}.eye{position:absolute;right:4px;top:9px;width:44px;min-height:44px;padding:0;background:transparent;color:var(--mute)}
 .abtn{width:100%;justify-content:center;font-size:18px;min-height:52px;margin-top:14px;border:0}
@@ -1152,6 +1153,8 @@ function enterAccount(user, token, data){
 }
 function logout(){ ACCT = null; try { localStorage.removeItem('eng30-acct'); localStorage.removeItem('eng30-me'); } catch(e){} ME = null; resetS(); updateWho(); render(); askAccount('login'); }
 const EYE = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>`;
+const dobSel = () => `<div class="dob"><select id="dobd" aria-label="Ngày"><option value="">Ngày</option>${Array.from({length:31},(_,i)=>`<option>${String(i+1).padStart(2,'0')}</option>`).join('')}</select><select id="dobm" aria-label="Tháng"><option value="">Tháng</option>${Array.from({length:12},(_,i)=>`<option value="${String(i+1).padStart(2,'0')}">Tháng ${i+1}</option>`).join('')}</select><select id="doby" aria-label="Năm"><option value="">Năm</option>${Array.from({length:91},(_,i)=>`<option>${new Date().getFullYear()-4-i}</option>`).join('')}</select></div>`;
+const dobVal = () => { const d = ($('dobd')||{}).value, m = ($('dobm')||{}).value, y = ($('doby')||{}).value; return d && m && y ? `${d}/${m}/${y}` : ''; };
 function askAccount(tab){
   acctTab = tab || acctTab; closeName();
   const m = document.createElement('div'); m.className = 'modal'; m.id = 'modal';
@@ -1159,11 +1162,11 @@ function askAccount(tab){
   const pw = (id, ph) => `<div class="pw"><input id="${id}" type="password" autocomplete="${acctTab==='reg'?'new-password':'current-password'}" maxlength="40" placeholder="${ph}"><button type="button" class="eye" data-eye="${id}" aria-label="Hiện mật khẩu">${EYE}</button></div>`;
   let body = '';
   if (acctTab === 'reg') body = `<h2>Tạo tài khoản học</h2><p class="note">Miễn phí. Đăng ký xong là vào học luôn, máy nào đăng nhập cũng học tiếp được.</p>
-    <label for="aphone">Số điện thoại</label><input id="aphone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="15" placeholder="Ví dụ: 0912345678">
-    <p class="fhint">Dùng để xem lại mật khẩu khi bạn quên.</p>
     <label for="auser">Tên đăng nhập</label><input id="auser" autocomplete="username" maxlength="40" placeholder="Ví dụ: Lan Nguyễn">
     <p class="fhint">Tên này hiện trên trang và trong danh sách lớp. Không trùng với người khác.</p>
     <label for="apass">Mật khẩu</label>${pw('apass','Ít nhất 4 ký tự')}
+    <label for="dobd">Ngày tháng năm sinh</label>${dobSel()}
+    <p class="fhint">Dùng để lấy lại mật khẩu khi bạn quên.</p>
     <p id="aerr" class="nmerr" role="alert"></p>
     <button type="submit" class="cta abtn" style="--c:var(--main)">Đăng ký và vào học</button>`;
   else if (acctTab === 'login') body = `<h2>Đăng nhập</h2>
@@ -1172,31 +1175,31 @@ function askAccount(tab){
     <p id="aerr" class="nmerr" role="alert"></p>
     <button type="submit" class="cta abtn" style="--c:var(--main)">Đăng nhập</button>
     <p class="note" style="text-align:center;margin-top:10px"><button type="button" class="linkb" data-atab="forgot">Quên mật khẩu?</button></p>`;
-  else body = `<h2>Quên mật khẩu</h2><p class="note">Nhập tên đăng nhập và số điện thoại lúc đăng ký để xem lại mật khẩu.</p>
+  else body = `<h2>Quên mật khẩu</h2><p class="note">Nhập tên đăng nhập và ngày sinh lúc đăng ký để xem lại mật khẩu.</p>
     <label for="auser">Tên đăng nhập</label><input id="auser" autocomplete="username" maxlength="40" value="${esc(LS_.get('eng30-lastuser')||'')}">
-    <label for="aphone">Số điện thoại</label><input id="aphone" type="tel" inputmode="numeric" maxlength="15">
+    <label for="dobd">Ngày tháng năm sinh</label>${dobSel()}
     <p id="aerr" class="nmerr" role="alert"></p><div id="aok"></div>
     <button type="submit" class="cta abtn" style="--c:var(--main)">Xem mật khẩu</button>`;
   m.innerHTML = `<form class="mbox abox" id="acctform" novalidate><div class="atabs">${T('reg','Đăng ký')}${T('login','Đăng nhập')}</div>${body}</form>`;
   document.body.appendChild(m);
-  setTimeout(() => { const i = $(acctTab==='reg' ? 'aphone' : ($('auser') && $('auser').value ? 'apass' : 'auser')) || $('auser'); if (i) i.focus(); }, 50);
+  setTimeout(() => { const i = $(acctTab==='reg' ? 'auser' : ($('auser') && $('auser').value ? 'apass' : 'auser')) || $('auser'); if (i) i.focus(); }, 50);
 }
-const ERR = { taken: 'Tên đăng nhập này đã có người dùng. Hãy thêm họ hoặc một con số, ví dụ "Lan Nguyễn" hoặc "Lan 2".', pass: 'Mật khẩu cần ít nhất 4 ký tự.', phone: 'Số điện thoại chưa đúng. Hãy nhập 10 số, ví dụ 0912345678.', user: 'Hãy nhập tên đăng nhập.', nouser: 'Không tìm thấy tên đăng nhập này. Kiểm tra lại, hoặc bấm Đăng ký.', wrong: 'Mật khẩu chưa đúng. Thử lại, hoặc bấm "Quên mật khẩu?".', phonewrong: 'Số điện thoại không khớp với tài khoản này.', net: 'Chưa kết nối được máy chủ. Kiểm tra mạng rồi thử lại.' };
+const ERR = { taken: 'Tên đăng nhập này đã có người dùng. Hãy thêm họ hoặc một con số, ví dụ "Lan Nguyễn" hoặc "Lan 2".', pass: 'Mật khẩu cần ít nhất 4 ký tự.', dob: 'Hãy chọn đủ ngày, tháng, năm sinh.', user: 'Hãy nhập tên đăng nhập.', nouser: 'Không tìm thấy tên đăng nhập này. Kiểm tra lại, hoặc bấm Đăng ký.', wrong: 'Mật khẩu chưa đúng. Thử lại, hoặc bấm "Quên mật khẩu?".', dobwrong: 'Ngày sinh không khớp với tài khoản này.', net: 'Chưa kết nối được máy chủ. Kiểm tra mạng rồi thử lại.' };
 async function submitAccount(){
   const err = $('aerr'), btn = document.querySelector('.abtn'), say = k => { err.textContent = ERR[k] || ERR.net; };
   err.textContent = '';
-  const user = normName(($('auser')||{}).value), pass = ($('apass')||{}).value || '', phone = String(($('aphone')||{}).value || '').replace(/\D/g,'');
+  const user = normName(($('auser')||{}).value), pass = ($('apass')||{}).value || '', dob = dobVal();
   if (!user) return say('user');
-  if (acctTab === 'reg') { if (phone.length < 9 || phone.length > 11) return say('phone'); if (pass.length < 4) return say('pass'); }
+  if (acctTab === 'reg') { if (pass.length < 4) return say('pass'); if (!dob) return say('dob'); }
   if (acctTab === 'login' && !pass) return say('wrong');
-  if (acctTab === 'forgot' && !phone) return say('phonewrong');
+  if (acctTab === 'forgot' && !dob) return say('dob');
   const old = btn.textContent; btn.textContent = 'Đang xử lý…'; btn.disabled = true;
   try {
     LS_.set('eng30-lastuser', user);
     if (acctTab === 'reg') {
       // tiến độ đã học trên máy này với cùng tên (nếu có) được mang theo vào tài khoản
       ME = user; loadLocal();
-      const j = await api({ action: 'register', user, pass, phone, data: packData(), sum: sumData() });
+      const j = await api({ action: 'register', user, pass, dob, data: packData(), sum: sumData() });
       if (!j.ok) return say(j.err);
       enterAccount(j.user, j.token, null);
     } else if (acctTab === 'login') {
@@ -1204,7 +1207,7 @@ async function submitAccount(){
       if (!j.ok) return say(j.err);
       enterAccount(j.user, j.token, j.data);
     } else {
-      const j = await api({ action: 'forgot', user, phone });
+      const j = await api({ action: 'forgot', user, dob });
       if (!j.ok) return say(j.err);
       $('aok').innerHTML = `<div class="aok">Mật khẩu của <b>${esc(j.user)}</b> là: <b class="pwshow">${esc(j.pass)}</b><br><button type="button" class="cta" style="--c:var(--ok);margin-top:8px" data-atab="login">Đăng nhập ngay</button></div>`;
     }
