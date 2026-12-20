@@ -124,6 +124,13 @@ h3{font-size:19px;margin:18px 0 8px}
 @media(max-width:700px){.dgrid{grid-template-columns:minmax(0,1fr)}.donate img{max-width:280px;margin:0 auto;display:block}}
 .tiprow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}
 .chip.good{background:var(--ok);color:#fff}.chip.warnc{background:color-mix(in srgb,var(--acc) 15%,var(--card));color:var(--acc)}.chip small{font-weight:500;margin-left:4px;opacity:.85}
+.dpop{position:fixed;right:16px;bottom:16px;z-index:40;width:300px;max-width:calc(100vw - 32px);background:var(--card);color:var(--ink);border-radius:18px;padding:16px 16px 14px;box-shadow:0 16px 48px rgba(10,12,40,.28);border:2px solid var(--main)}
+.dpop h3{font-size:17px;margin:0 28px 6px 0}.dpop p{font-size:14px;margin:0 0 10px;line-height:1.45}
+.dpop .dq{display:flex;gap:12px;align-items:center}.dpop img{width:96px;height:auto;border-radius:8px;flex:none}
+.dpop .dx{position:absolute;top:8px;right:8px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(0,0,0,.06);font-size:20px;line-height:1;cursor:pointer;color:inherit}
+.dpop .dacts{display:flex;gap:8px;margin-top:10px}.dpop .dacts button{flex:1;min-height:40px;border-radius:12px;border:0;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.dpop .dgo{background:var(--main);color:#fff}.dpop .dno{background:rgba(0,0,0,.06);color:inherit}
+@media(prefers-reduced-motion:no-preference){.dpop{animation:dpin .35s ease-out}@keyframes dpin{from{opacity:0;transform:translateY(16px)}}}
 .modal{position:fixed;inset:0;background:rgba(10,12,30,.55);display:grid;place-items:center;z-index:50;padding:16px}
 .mbox{background:var(--card);color:var(--ink);border-radius:22px;padding:24px;max-width:440px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.3)}
 .mbox h2{font-size:28px}.mbox input{width:100%;margin-top:6px;font-size:18px;min-height:52px}
@@ -747,6 +754,28 @@ document.addEventListener('click', e => {
   e.preventDefault(); sendBg(a.href);
   if (a.dataset.reg) { const t = a.textContent; a.textContent = 'Đã đăng ký ✓'; }
 });
+
+// Gợi ý ủng hộ: hiện 1 lần duy nhất mỗi máy, sau khoảng 1 phút mở trang
+(function(){
+  const K = 'eng30-donate-shown';
+  try { if (localStorage.getItem(K)) return; } catch(e){ return; }
+  function show(){
+    if (document.getElementById('modal')) { setTimeout(show, 10000); return; }   // đang nhập tên thì đợi
+    try { localStorage.setItem(K, new Date().toISOString()); } catch(e){}
+    const d = document.createElement('div'); d.className = 'dpop'; d.id = 'dpop'; d.setAttribute('role','dialog'); d.setAttribute('aria-label','Gợi ý ủng hộ tác giả');
+    d.innerHTML = `<button class="dx" data-dpx="1" aria-label="Đóng">×</button><h3>Bạn thấy ứng dụng hữu ích?</h3>
+<div class="dq"><img src="qr.png" alt="Mã QR chuyển khoản VPBank, NGUYEN QUANG TRUNG, 0342371423"><p>Ứng dụng miễn phí mãi mãi. Nếu thích, bạn có thể ủng hộ tác giả một ly cà phê. Hoàn toàn tự nguyện.</p></div>
+<div class="dacts"><button class="dgo" data-dpgo="1">Ủng hộ</button><button class="dno" data-dpx="1">Để sau</button></div>`;
+    document.body.appendChild(d);
+  }
+  setTimeout(show, 60000);
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-dpx],[data-dpgo]'); if (!b) return;
+    const d = document.getElementById('dpop'); if (d) d.remove();
+    if (b.dataset.dpgo) { const t = document.querySelector('.donate'); if (t) t.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { const d = document.getElementById('dpop'); if (d) d.remove(); } });
+})();
 
 route();
 
