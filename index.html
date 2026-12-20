@@ -222,6 +222,32 @@ nav .ni,nav .ls{display:none}
 .wthumb{width:52px;height:52px;border-radius:10px;flex:none;object-fit:cover;background:#fff}
 .fpic{width:140px;height:140px;border-radius:16px;margin-bottom:8px;background:#fff}
 @media(max-width:600px){.pwords{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.pw-t{padding:6px 8px;gap:6px}.pw-t .en{font-size:15px}.pw-t .vi{font-size:13px}.pw-t .spk{width:38px;min-height:38px}}
+.gbox{border-radius:20px;overflow:hidden;border:2px solid #7c3aed;margin:6px 0 16px;background:var(--card)}
+.ghead{background:linear-gradient(135deg,#7c3aed,#2f4bff);color:#fff;padding:14px 16px}
+.gbadge{display:inline-block;background:rgba(255,255,255,.22);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:800;letter-spacing:.5px;text-transform:uppercase}
+.ghead h4{color:#fff!important;font-size:22px!important;line-height:1.25;margin:6px 0 0!important}
+.gcap{font-weight:800;font-size:14px;text-transform:uppercase;letter-spacing:.4px;color:#7c3aed;margin:14px 0 8px}
+.gform{padding:2px 14px 6px;background:color-mix(in srgb,#7c3aed 6%,var(--card))}
+.grow{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px;margin:0 0 10px}
+.gplus{align-self:center;font-weight:900;font-size:20px;color:var(--mute)}
+.tk{display:inline-flex;flex-direction:column;justify-content:center;border-radius:12px;padding:6px 12px;min-height:52px;color:#fff;box-shadow:0 2px 0 rgba(0,0,0,.12)}
+.grules li.gmaps{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.grules li.gmaps .gmap{font-size:17px;padding:4px 10px}
+.tk small{font-size:11px;font-weight:700;opacity:.9;text-transform:uppercase;letter-spacing:.3px}.tk b{font-size:19px;line-height:1.2}
+.tk-S{background:#2f4bff}.tk-be{background:#f97316}.tk-V{background:#e11d48}.tk-no{background:#b91c1c}.tk-N{background:#16a34a}.tk-a{background:#7c3aed}.tk-adj{background:#0891b2}.tk-q{background:#475569}.tk-end{background:#db2777}
+.tk-x{background:transparent;color:var(--mute);border:2px dashed var(--line);box-shadow:none}
+.grules{list-style:none;margin:0;padding:6px 14px 2px;display:grid;gap:8px}
+.grules li{position:relative;padding:10px 12px 10px 40px;background:var(--soft);border-radius:12px;font-size:16px;line-height:1.5}
+.grules li::before{content:"";position:absolute;left:12px;top:13px;width:18px;height:18px;border-radius:50%;background:#7c3aed;box-shadow:inset 0 0 0 5px color-mix(in srgb,#fff 70%,#7c3aed)}
+.glabel{color:#7c3aed}
+.gmap{display:inline-flex;align-items:center;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:1px 8px;margin:2px 2px;white-space:nowrap}.gmap i{font-style:normal;color:#f97316;font-weight:900}.gmap b{color:var(--main)}
+.gbox .gcap+.ex,.gbox .gex{margin-left:14px;margin-right:14px}
+.gen{font-size:18px;font-weight:600}
+mark.gk{background:#ffe08a;color:#7a2e00;border-radius:6px;padding:0 4px;font-weight:800}
+.gbox>.gcap{padding:0 14px}
+.gmis{margin:14px;border-radius:14px;padding:4px 14px 10px;background:#fff4e5;border:1px solid #fed7aa}.gmis .gcap{color:#c2410c;margin-top:8px}
+.gmrow{display:flex;flex-wrap:wrap;gap:8px}.gwrong{background:#fee2e2;color:#b91c1c;text-decoration:line-through;border-radius:10px;padding:6px 10px;font-weight:700}.gright{background:#dcfce7;color:#15803d;border-radius:10px;padding:6px 10px;font-weight:800}
+.gmis p{margin:8px 0 0;font-size:15px;color:#7c2d12}
+@media(max-width:600px){.ghead h4{font-size:20px!important}.tk{padding:5px 10px;min-height:48px}.tk b{font-size:17px}.grules li{font-size:15px}.gen{font-size:17px}}
 .modal{position:fixed;inset:0;background:rgba(10,12,30,.55);display:grid;place-items:center;z-index:50;padding:16px}
 .mbox{background:var(--card);color:var(--ink);border-radius:22px;padding:24px;max-width:440px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.3)}
 .mbox h2{font-size:28px}.mbox input{width:100%;margin-top:6px;font-size:18px;min-height:52px}
@@ -702,6 +728,54 @@ function PLAN(d){
 // Hình minh họa từ vựng (thử nghiệm: tuần 1)
 const PIC_WORDS = new Set(['hello','hi','good morning','good afternoon','good evening','goodbye','see you later','name','my','your']);
 const picOf = en => PIC_WORDS.has(en) ? 'img/w1/' + en.replace(/\s+/g,'-') + '.webp' : null;
+// ===== Ngữ pháp: công thức khối màu, ví dụ tô màu, lỗi hay gặp =====
+const GFORM = {
+'Động từ to be: I am, you are, he/she/it is': { f: [['S:I','be:am','x:…'],['S:You / We / They','be:are','x:…'],['S:He / She / It','be:is','x:…']], m: ['I is Trung.','I am Trung.','I luôn đi với am.'] },
+'To be phủ định và câu hỏi': { f: [['S:Chủ ngữ','be:am / is / are','no:not','x:…'],['be:Am / Is / Are','S:chủ ngữ','x:…','q:?']], m: ['You not busy.','You are not busy.','Câu phủ định phải có to be rồi mới đến not.'] },
+'Mạo từ a / an và danh từ số nhiều': { f: [['a:a','N:từ bắt đầu bằng phụ âm'],['a:an','N:từ bắt đầu bằng nguyên âm'],['N:danh từ','end:+ s / es']], m: ['a apple','an apple','apple bắt đầu bằng âm nguyên âm nên dùng an.'] },
+'This / that / these / those': { f: [['a:this / that','N:1 vật (số ít)'],['a:these / those','N:nhiều vật (số nhiều)']], m: ['this books','these books','books là số nhiều nên dùng these.'] },
+'Đại từ và tính từ sở hữu': { f: [['a:my / your / his / her / our / their','N:danh từ']], m: ['She name is Lan.','Her name is Lan.','Trước danh từ dùng her (của cô ấy), không dùng she.'] },
+'Have / has (có)': { f: [['S:I / You / We / They','V:have','N:…'],['S:He / She / It','V:has','N:…']], m: ['She have a cat.','She has a cat.','He / she / it đi với has.'] },
+'Hiện tại đơn: câu khẳng định': { f: [['S:I / You / We / They','V:động từ nguyên mẫu','x:…']], m: ['I working every day.','I work every day.','Hiện tại đơn dùng động từ nguyên mẫu, không thêm -ing.'] },
+'Ngôi thứ ba số ít thêm -s / -es': { f: [['S:He / She / It','V:động từ','end:+ s / es']], m: ['She work here.','She works here.','He / she / it thì động từ phải thêm -s.'] },
+'Hiện tại đơn: phủ định với do not / does not': { f: [['S:I / You / We / They','no:don\'t','V:V nguyên mẫu'],['S:He / She / It','no:doesn\'t','V:V nguyên mẫu']], m: ['He doesn\'t works.','He doesn\'t work.','Sau doesn\'t, động từ trở về nguyên mẫu.'] },
+'Câu hỏi Yes/No với Do / Does': { f: [['be:Do','S:I / you / we / they','V:V nguyên mẫu','q:?'],['be:Does','S:he / she / it','V:V nguyên mẫu','q:?']], m: ['Does she likes tea?','Does she like tea?','Đã có Does thì động từ không thêm -s.'] },
+'There is / There are': { f: [['a:There is','N:1 vật (số ít)'],['a:There are','N:nhiều vật (số nhiều)']], m: ['There is two cats.','There are two cats.','Hai con mèo là số nhiều nên dùng are.'] },
+'Giới từ nơi chốn': { f: [['N:đồ vật','be:is','a:in / on / under / next to','N:nơi chốn']], m: ['The book is in the table.','The book is on the table.','Nằm trên mặt bàn dùng on.'] },
+'Danh từ đếm được và không đếm được; some / any': { f: [['a:some','N:danh từ (câu khẳng định)'],['a:any','N:danh từ (phủ định, câu hỏi)']], m: ['I have two waters.','I have some water.','water không đếm được, không thêm -s.'] },
+'How much / How many': { f: [['a:How many','N:danh từ số nhiều','q:?'],['a:How much','N:không đếm được / giá tiền','q:?']], m: ['How many water?','How much water?','water không đếm được nên dùng How much.'] },
+'Tính từ và vị trí của tính từ': { f: [['a:a / an','adj:tính từ','N:danh từ'],['S:Chủ ngữ','be:is / are','adj:tính từ']], m: ['a bag red','a red bag','Tính từ đứng trước danh từ.'] },
+'Câu hỏi Wh-': { f: [['a:What / Where / Who / When / Why / How','be:is / are / do / does','S:chủ ngữ','q:?']], m: ['Where you live?','Where do you live?','Câu hỏi cần thêm do / does hoặc to be.'] },
+};
+const GROLE = { S: 'Chủ ngữ', be: 'to be', V: 'Động từ', no: 'Phủ định', N: 'Danh từ', a: '', adj: 'Tính từ', q: 'Dấu hỏi', end: 'Đuôi', x: 'Phần còn lại' };
+const isViet = t => /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]|\b(danh|tính|động|chủ|từ|vật|nơi|phụ|nguyên|câu|số|giá)\b/i.test(t);
+function gKeys(g, F){
+  const k = new Set();
+  const add = t => String(t).split(/[\/,;()…]+|\s+\+\s+/).map(x => x.trim()).filter(x => x && !isViet(x) && !/^[+…?.-]/.test(x)).forEach(x => k.add(x.toLowerCase()));
+  if (F) F.f.flat().forEach(t => { const r = t.slice(0, t.indexOf(':')), v = t.slice(t.indexOf(':')+1); if (!['S','N','x','q'].includes(r) && !isViet(v)) add(v); });
+  if (!F) (g.n.match(/[A-Za-z][A-Za-z'’\- ]*[A-Za-z]/g) || []).forEach(w => { if (!isViet(w) && w.length > 1) add(w); });
+  ['…'].forEach(x => k.delete(x)); return [...k].filter(x => x.length >= 1 && !['so','o','ai','la','va','the'].includes(x)).sort((a,b) => b.length - a.length);
+}
+function gMark(en, keys){
+  let h = esc(en);
+  for (const k0 of keys) { const k = esc(k0); const re = new RegExp('(^|[^A-Za-z’;])(' + k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&') + ')(?![A-Za-z])', 'gi'); h = h.replace(re, (m0, p, w) => p + '\u0001' + w + '\u0002'); }
+  return h.replace(/\u0001/g, '<mark class="gk">').replace(/\u0002/g, '</mark>');
+}
+function gRules(e){
+  return e.split(/(?<=\.)\s+|;\s+/).map(x => x.trim()).filter(Boolean).map(x => {
+    let h = esc(x).replace(/(\S[^→:]*?)\s*→\s*([^;,.]+)/g, (m, a, b) => `<span class="gmap"><b>${a.trim()}</b><i>→</i><b>${b.trim()}</b></span>`);
+    h = h.replace(/^([^:]{2,24}):\s/, '<b class="glabel">$1:</b> ');
+    return h;
+  }).reduce((acc, h) => { const pure = /^(<span class="gmap">.*?<\/span>[\s.]*)+$/.test(h); if (pure && acc.length && acc[acc.length-1].pure) acc[acc.length-1].h += ' ' + h; else acc.push({ h, pure }); return acc; }, []).map(o => `<li${o.pure ? ' class="gmaps"' : ''}>${o.h}</li>`).join('');
+}
+function gramHTML(g){
+  const F = GFORM[g.n], keys = gKeys(g, F);
+  const form = F ? `<div class="gform"><div class="gcap">Công thức</div>${F.f.map(row => `<div class="grow">${row.filter(t => !t.startsWith('x:')).map((t,i) => { const r = t.slice(0, t.indexOf(':')), v = t.slice(t.indexOf(':')+1); const lb = r === 'be' && /^do/i.test(v) ? 'Trợ động từ' : GROLE[r]; return (i ? '<span class="gplus">+</span>' : '') + `<span class="tk tk-${r}">${lb ? `<small>${lb}</small>` : ''}<b>${esc(v)}</b></span>`; }).join('')}</div>`).join('')}</div>` : '';
+  const ex = `<div class="gcap">Ví dụ <span class="note">(phần tô màu là chỗ dùng ngữ pháp)</span></div>` + g.x.map(([en,vi]) => `<div class="ex gex">${spk(en)}<div><div class="gen">${gMark(en, keys)}</div><div class="vi">${esc(vi||'')}</div></div></div>`).join('');
+  const mis = F && F.m ? `<div class="gmis"><div class="gcap">⚠️ Lỗi hay gặp</div><div class="gmrow"><span class="gwrong">✗ ${esc(F.m[0])}</span><span class="gright">✓ ${esc(F.m[1])}</span></div><p>${esc(F.m[2])}</p></div>` : '';
+  return `<div class="gbox"><div class="ghead"><span class="gbadge">Ngữ pháp</span><h4>${esc(g.n)}</h4></div>${form}<ul class="grules">${gRules(g.e)}</ul>${ex}${mis}</div>`;
+}
+
 function oldWords(L){
   const w = L.w, parts = split3(w.words);
   if (L.d === 0) return L.w.n > 1 ? W[L.w.n-2].words.slice(0, 12) : [];
@@ -723,9 +797,9 @@ function secBody(t, L, k){
     case 'pron': return { how: 'Bấm từng chữ, từng âm để nghe. Nói theo thật to 3 lần, nói sai cũng không sao.', html: pronHTML(w) };
     case 'vocab': return { how: `Bấm loa nghe mỗi từ 3 lần và nói theo. Nhìn nghĩa tiếng Việt để hiểu. Hôm nay có ${L.words.length} từ.`, html: wordList(L.words) };
     case 'gram': {
-      if (L.d === 6) return { how: 'Đọc lại 2 điểm ngữ pháp của tuần, bấm nghe và nói theo các câu ví dụ.', html: [w.g1, w.g2].map(g => `<h4>${esc(g.n)}</h4><p>${esc(g.e)}</p>` + exs(g.x)).join('') };
+      if (L.d === 6) return { how: 'Đọc lại 2 điểm ngữ pháp của tuần, bấm nghe và nói theo các câu ví dụ.', html: [w.g1, w.g2].map(gramHTML).join('') };
       const g = L.grammar;
-      return { how: 'Đọc phần giải thích tiếng Việt, chỉ cần hiểu ý chính. Sau đó bấm nghe và nói theo từng câu ví dụ.', html: `<h4>${esc(g.n)}</h4><p class="lead">${esc(g.e)}</p>` + exs(g.x) };
+      return { how: 'Đọc phần giải thích tiếng Việt, chỉ cần hiểu ý chính. Sau đó bấm nghe và nói theo từng câu ví dụ.', html: gramHTML(g) };
     }
     case 'listen': {
       const q = encodeURIComponent(w.words.slice(0,2).map(x=>x[0]).join(' ') + ' english ' + (w.ph<4?'for beginners':'tutorial'));
