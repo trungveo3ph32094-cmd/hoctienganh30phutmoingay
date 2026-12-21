@@ -267,10 +267,6 @@ mark.gk{background:#ffe08a;color:#7a2e00;border-radius:6px;padding:0 4px;font-we
 .fm{border:1px dashed var(--line);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}.fmo{font-size:12px;font-weight:800;color:var(--main);text-transform:uppercase}.fm .g{font-size:14px;color:var(--mute)}
 .refs ul{margin:8px 0 0;padding-left:18px}.refs li{margin:6px 0}.refs a{font-weight:700}
 @media(max-width:600px){.fmonths{grid-template-columns:minmax(0,1fr)}.rung b{font-size:17px}}
-.fbbtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;margin:0 0 12px;border:2px dashed var(--main);border-radius:14px;background:var(--card);color:var(--main);font-weight:800;font-size:17px;cursor:pointer}
-.fbtypes{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 4px}.fbtypes button{flex:1 1 28%;min-height:48px;white-space:nowrap;padding:0 6px;border-radius:12px;border:2px solid #e3e5f0;background:var(--card);color:var(--ink);font-weight:700;font-size:15px;cursor:pointer}.fbtypes button.on{border-color:var(--main);background:var(--soft);color:var(--main)}
-#fbtext{width:100%;min-height:130px;border:2px solid #e3e5f0;border-radius:12px;padding:12px;font:inherit;font-size:16px;resize:vertical;box-sizing:border-box}
-.fbok{text-align:center;padding:10px 0}.fbok b{display:block;font-size:44px;line-height:1.2}.fbx{float:right;background:none;border:0;font-size:26px;line-height:1;min-width:44px;min-height:44px;color:var(--mute);cursor:pointer;margin:-10px -10px 0 0}
 .modal{position:fixed;inset:0;background:rgba(10,12,30,.55);display:grid;place-items:center;z-index:50;padding:16px}
 .mbox{background:var(--card);color:var(--ink);border-radius:22px;padding:24px;max-width:440px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.3)}
 .mbox h2{font-size:28px}.mbox input{width:100%;margin-top:6px;font-size:18px;min-height:52px}
@@ -413,7 +409,7 @@ const DONATE = `<section class="donate"><div class="wrap dgrid"><div>
 <p>Mọi khoản ủng hộ đều hoàn toàn tự nguyện, không phải tiền mua và không mở khóa thêm nội dung nào. Mỗi lời cảm ơn là động lực để tác giả tiếp tục soạn thêm bài học.</p>
 <p class="acct">VPBank · NGUYEN QUANG TRUNG · <b>0342371423</b> <button data-copytext="0342371423" class="chip">Sao chép số tài khoản</button></p>
 </div><img src="qr.png" alt="Mã QR chuyển khoản VPBank, NGUYEN QUANG TRUNG, 0342371423" width="280" height="313"></div></section>
-<footer class="foot"><div class="wrap"><button type="button" class="fbbtn" data-fb="1">💬 Góp ý cho app</button><details class="about"><summary>Về nội dung bài học</summary><p>Ứng dụng là tài liệu tự học do tác giả biên soạn, dành cho người bắt đầu học tiếng Anh, mang tính tham khảo và đồng hành. Phiên âm dùng bảng ký hiệu IPA quốc tế, giống cách ghi trong các từ điển Anh phổ biến như Cambridge và Oxford. Khi muốn tìm hiểu sâu hơn một từ, bạn có thể tra thêm các từ điển này.</p><p>Nội dung được cập nhật thường xuyên. Nếu bạn có góp ý, hãy gửi cho tác giả để ứng dụng ngày càng hoàn thiện hơn.</p></details>© 2026 Nguyễn Quang Trung (sinh ngày 04/11/2004). Tác giả thiết kế và biên soạn nội dung ứng dụng Học tiếng Anh 30 phút.<br><span class="note">Âm thanh ký hiệu IPA: bản ghi trên Wikimedia Commons, giấy phép tự do.</span></div></footer>`;
+<footer class="foot"><div class="wrap"><details class="about"><summary>Về nội dung bài học</summary><p>Ứng dụng là tài liệu tự học do tác giả biên soạn, dành cho người bắt đầu học tiếng Anh, mang tính tham khảo và đồng hành. Phiên âm dùng bảng ký hiệu IPA quốc tế, giống cách ghi trong các từ điển Anh phổ biến như Cambridge và Oxford. Khi muốn tìm hiểu sâu hơn một từ, bạn có thể tra thêm các từ điển này.</p><p>Nội dung được cập nhật thường xuyên. Nếu bạn có góp ý, hãy gửi cho tác giả để ứng dụng ngày càng hoàn thiện hơn.</p></details>© 2026 Nguyễn Quang Trung (sinh ngày 04/11/2004). Tác giả thiết kế và biên soạn nội dung ứng dụng Học tiếng Anh 30 phút.<br><span class="note">Âm thanh ký hiệu IPA: bản ghi trên Wikimedia Commons, giấy phép tự do.</span></div></footer>`;
 const HOW = [
  ["Học phát âm trước: bấm từng chữ, từng âm, nghe rồi nói theo thật to. Nói sai cũng không sao.","Học từ mới: bấm loa nghe mỗi từ 3 lần, nói theo, nhìn nghĩa tiếng Việt.","Làm 4 bước luyện câu bên dưới theo thứ tự. Bạn không cần tự nghĩ ra câu, chỉ cần làm theo mẫu."],
  ["Đọc phần giải thích tiếng Việt, chỉ cần hiểu ý chính.","Nghe từng câu ví dụ, nói theo 3 lần cho đến khi trơn miệng.","Làm 4 bước luyện câu: mọi câu đều có mẫu và nghĩa tiếng Việt."],
@@ -1188,41 +1184,6 @@ function askAccount(tab){
   document.body.appendChild(m);
   setTimeout(() => { const i = $(acctTab==='reg' ? 'auser' : ($('auser') && $('auser').value ? 'apass' : 'auser')) || $('auser'); if (i) i.focus(); }, 50);
 }
-// ===== Góp ý (feedback) → tab "Góp ý" trong Google Sheet =====
-let fbType = 'Gợi ý';
-function openFeedback(){
-  closeName();
-  const m = document.createElement('div'); m.className = 'modal'; m.id = 'modal';
-  const t = k => `<button type="button" data-fbt="${k}" class="${fbType===k?'on':''}">${{'Gợi ý':'💡 Gợi ý','Báo lỗi':'🐞 Báo lỗi','Khen':'❤️ Khen'}[k]}</button>`;
-  m.innerHTML = `<form class="mbox" id="fbform" novalidate><button type="button" class="fbx" data-fbclose="1" aria-label="Đóng">×</button><h2>Góp ý cho app</h2>
-    <p class="note">Bạn thấy chỗ nào khó hiểu, bị lỗi hay muốn thêm gì? Viết vài dòng, tác giả đọc hết.</p>
-    <div class="fbtypes">${t('Gợi ý')}${t('Báo lỗi')}${t('Khen')}</div>
-    <label for="fbtext">Nội dung</label><textarea id="fbtext" maxlength="1500" placeholder="Ví dụ: Buổi 3 phần ngữ pháp mình chưa hiểu chỗ…"></textarea>
-    <p id="fberr" class="nmerr" role="alert"></p>
-    <button type="submit" class="cta abtn" id="fbsend" style="--c:var(--main)">Gửi góp ý</button></form>`;
-  document.body.appendChild(m);
-  setTimeout(() => $('fbtext') && $('fbtext').focus(), 50);
-}
-async function sendFeedback(){
-  const text = ($('fbtext').value || '').trim(), err = $('fberr'), btn = $('fbsend');
-  err.textContent = '';
-  if (text.length < 3) { err.textContent = 'Bạn viết thêm vài chữ nhé.'; return; }
-  if (!SCRIPT_URL || !STANDALONE) { err.textContent = 'Bản này chưa gửi được góp ý. Hãy mở trang hoctienganh30phutmoingay.netlify.app.'; return; }
-  btn.textContent = 'Đang gửi…'; btn.disabled = true;
-  const where = decodeURIComponent(location.hash.slice(1)) || 'hom-nay';
-  try {
-    const r = await api({ action: 'feedback', user: ME || '', type: fbType, text, where: where.trim().slice(0, 60), device: navigator.userAgent.slice(0, 200) });
-    if (r && r.ok) { $('fbform').innerHTML = `<div class="fbok"><b>🎉</b><h2>Cảm ơn bạn!</h2><p class="note">Góp ý đã được gửi tới tác giả.</p><button type="button" class="cta abtn" data-fbclose="1" style="--c:var(--main)">Đóng</button></div>`; return; }
-    err.textContent = r && r.err === 'bad' ? 'Có lỗi, bạn thử lại nhé.' : 'Máy chủ chưa cập nhật bản mới (mã: ' + ((r && r.err) || '?') + '). Thử lại sau ít phút.';
-  } catch (e) { err.textContent = ERR.net; }
-  btn.textContent = 'Gửi góp ý'; btn.disabled = false;
-}
-document.addEventListener('click', e => {
-  if (e.target.closest('[data-fb]')) { openFeedback(); return; }
-  const t = e.target.closest('[data-fbt]'); if (t) { fbType = t.dataset.fbt; document.querySelectorAll('[data-fbt]').forEach(b => b.classList.toggle('on', b === t)); return; }
-  if (e.target.closest('[data-fbclose]')) closeName();
-});
-document.addEventListener('submit', e => { if (e.target.id === 'fbform') { e.preventDefault(); sendFeedback(); } });
 const ERR = { taken: 'Tên đăng nhập này đã có người dùng. Hãy thêm họ hoặc một con số, ví dụ "Lan Nguyễn" hoặc "Lan 2".', pass: 'Mật khẩu cần ít nhất 4 ký tự.', dob: 'Hãy chọn đủ ngày, tháng, năm sinh.', user: 'Hãy nhập tên đăng nhập.', nouser: 'Không tìm thấy tên đăng nhập này. Kiểm tra lại, hoặc bấm Đăng ký.', wrong: 'Mật khẩu chưa đúng. Thử lại, hoặc bấm "Quên mật khẩu?".', dobwrong: 'Ngày sinh không khớp với tài khoản này.', net: 'Chưa kết nối được máy chủ. Kiểm tra mạng rồi thử lại.' };
 async function submitAccount(){
   const err = $('aerr'), btn = document.querySelector('.abtn'), say = k => { err.textContent = ERR[k] || ('Máy chủ chưa cập nhật bản mới (mã: ' + k + '). Thử lại sau ít phút.'); };
