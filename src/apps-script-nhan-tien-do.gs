@@ -1,10 +1,32 @@
 // Học tiếng Anh 30 phút · Nhận tên và tiến độ người học
-// Bản 5: tài khoản (tên đăng nhập + mật khẩu + ngày sinh). Quên mật khẩu: nhập tên + ngày sinh. Tiến độ lưu trên Sheet, đăng nhập máy nào cũng học tiếp được.
+// Bản 6: thêm tab "Góp ý" nhận góp ý từ app. Tài khoản (tên đăng nhập + mật khẩu + ngày sinh). Quên mật khẩu: nhập tên + ngày sinh. Tiến độ lưu trên Sheet, đăng nhập máy nào cũng học tiếp được.
 // Tab "Tài khoản" chứa mật khẩu và ngày sinh: chỉ chủ Sheet xem được, đừng chia sẻ tab/Sheet này.
 // Cập nhật: dán toàn bộ, bấm Lưu, chạy hàm "caiDat" một lần, rồi Triển khai > Quản lý triển khai > sửa (bút chì) > Phiên bản: Phiên bản mới > Triển khai.
 
 var TAB = 'Người học';
 var ACC = 'Tài khoản';
+var FB = 'Góp ý';
+var FB_HEAD = ['Thời gian', 'Người gửi', 'Loại', 'Nội dung', 'Đang ở trang', 'Thiết bị', 'Đã xử lý'];
+function layFb_(ss) {
+  var f = ss.getSheetByName(FB);
+  if (!f) {
+    f = ss.insertSheet(FB);
+    f.getRange(1, 1, 1, FB_HEAD.length).setValues([FB_HEAD]).setBackground('#7c3aed').setFontColor('#ffffff').setFontWeight('bold');
+    f.setFrozenRows(1); f.setColumnWidth(1, 140); f.setColumnWidth(2, 130); f.setColumnWidth(3, 90); f.setColumnWidth(4, 420); f.setColumnWidth(5, 110); f.setColumnWidth(6, 160); f.setColumnWidth(7, 80);
+    f.getRange('D:D').setWrap(true); f.getRange('A:G').setVerticalAlignment('top');
+  }
+  return f;
+}
+function nhanGopY_(ss, b) {
+  var text = String(b.text || '').trim().slice(0, 1500);
+  if (text.length < 3) return json_({ ok: false, err: 'text' });
+  var f = layFb_(ss), loai = ['Gợi ý', 'Báo lỗi', 'Khen'].indexOf(b.type) >= 0 ? b.type : 'Gợi ý';
+  var safe = function (x) { x = String(x || ''); return /^[=+\-@]/.test(x) ? "'" + x : x; };
+  f.appendRow([new Date(), safe(tk_(b.user)) || '(khách)', loai, safe(text), safe(String(b.where || '').slice(0, 60)), safe(String(b.device || '').slice(0, 200)), false]);
+  var r = f.getLastRow(); f.getRange(r, 1).setNumberFormat('dd/MM/yyyy HH:mm'); f.getRange(r, 7).insertCheckboxes();
+  f.getRange(r, 3).setBackground({ 'Gợi ý': '#fef9c3', 'Báo lỗi': '#fee2e2', 'Khen': '#dcfce7' }[loai]);
+  return json_({ ok: true });
+}
 var ACC_HEAD = ['Tên đăng nhập', 'Mật khẩu', 'Ngày sinh', 'Mã phiên', 'Ngày tạo', 'Tiến độ (dữ liệu)'];
 var HEAD = ['Tên người học', 'Ngày bắt đầu', 'Buổi đã học', 'Hoàn thành lộ trình', 'Chuỗi ngày học', 'Kỷ lục chuỗi', 'Đang chậm (buổi)', 'Tuần hiện tại', 'Cập nhật lần cuối', 'Tài khoản'];
 
@@ -20,6 +42,7 @@ function caiDat() {
   a.getRange(1, 1, 1, ACC_HEAD.length).setValues([ACC_HEAD]);
   a.getRange(1, 1, 1, ACC_HEAD.length).setBackground('#14162b').setFontColor('#ffffff').setFontWeight('bold');
   a.setFrozenRows(1); a.setColumnWidths(1, 5, 140); a.setColumnWidth(6, 200);
+  layFb_(ss);
 }
 
 function layAcc_(ss) {
@@ -118,7 +141,9 @@ function doPost(e) {
   var b = {}; try { b = JSON.parse(e.postData.contents); } catch (err) { return json_({ ok: false, err: 'bad' }); }
   var lock = LockService.getScriptLock(); lock.waitLock(10000);
   try {
-    var ss = SpreadsheetApp.getActiveSpreadsheet(), a = layAcc_(ss);
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    if (b.action === 'feedback') return nhanGopY_(ss, b);
+    var a = layAcc_(ss);
     var user = tk_(b.user), f = user ? timTk_(a, user) : null;
     if (!user) return json_({ ok: false, err: 'user' });
     if (b.action === 'register') {
