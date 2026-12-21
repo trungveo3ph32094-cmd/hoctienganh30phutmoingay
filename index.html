@@ -1186,7 +1186,7 @@ function askAccount(tab){
 }
 const ERR = { taken: 'Tên đăng nhập này đã có người dùng. Hãy thêm họ hoặc một con số, ví dụ "Lan Nguyễn" hoặc "Lan 2".', pass: 'Mật khẩu cần ít nhất 4 ký tự.', dob: 'Hãy chọn đủ ngày, tháng, năm sinh.', user: 'Hãy nhập tên đăng nhập.', nouser: 'Không tìm thấy tên đăng nhập này. Kiểm tra lại, hoặc bấm Đăng ký.', wrong: 'Mật khẩu chưa đúng. Thử lại, hoặc bấm "Quên mật khẩu?".', dobwrong: 'Ngày sinh không khớp với tài khoản này.', net: 'Chưa kết nối được máy chủ. Kiểm tra mạng rồi thử lại.' };
 async function submitAccount(){
-  const err = $('aerr'), btn = document.querySelector('.abtn'), say = k => { err.textContent = ERR[k] || ERR.net; };
+  const err = $('aerr'), btn = document.querySelector('.abtn'), say = k => { err.textContent = ERR[k] || ('Máy chủ chưa cập nhật bản mới (mã: ' + k + '). Thử lại sau ít phút.'); };
   err.textContent = '';
   const user = normName(($('auser')||{}).value), pass = ($('apass')||{}).value || '', dob = dobVal();
   if (!user) return say('user');
